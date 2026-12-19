@@ -1,0 +1,18 @@
+<script lang="ts">
+  import { Avatar, Button, Feedback, SegmentedControl, Select, Switch, TextField } from '../src/lib';
+  let view = $state('kanban');
+</script>
+
+<Button variant="tertiary" pressed data-test="toggled">Kanban</Button>
+<div data-test="field"><TextField label="Salaire" value="58 k€" error="Sous le plancher." /></div>
+<div data-test="select">
+  <Select value="b" options={[{ value: 'a', label: 'A' }, { value: 'b', label: 'B' }, { value: 'c', label: 'C' }]} />
+</div>
+<SegmentedControl
+  label="Vue"
+  bind:value={view}
+  segments={[{ value: 'kanban', label: 'Kanban' }, { value: 'frise', label: 'Frise' }]}
+/>
+<Switch checked>Remote</Switch>
+<Feedback kind="error">Échec</Feedback>
+<Avatar name="Benjamin Brial" />

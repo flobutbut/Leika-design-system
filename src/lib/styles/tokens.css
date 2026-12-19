@@ -1,0 +1,107 @@
+/* Généré par scripts/build-tokens.mjs depuis tokens/tokens.json. Ne pas éditer. */
+:root {
+  --background-surface-default: #ffffff; /* Fond des panneaux, champs et menus. */
+  --background-surface-subtle: #f4f4f3; /* Fond des champs Filled, tags neutres. */
+  --background-surface-muted: #efefee; /* Canevas de l'application, chips Muted, rail du segmenté. */
+  --background-surface-inverse: #1f1f1e; /* Éléments pleins à l'encre (chip Strong). */
+  --background-action-default: #1f1f1e; /* Bouton primaire. */
+  --background-action-hover: #2e2e2d; /* Bouton primaire au survol. */
+  --background-action-active: #060605; /* Bouton enfoncé (Toggled), interrupteur activé. */
+  --background-state-hover: #00000014; /* Voile de survol, posé sur n'importe quel fond. */
+  --background-state-pressed: #00000029; /* Voile d'appui. */
+  --background-state-selected: #e5e5e3; /* Ligne ou option sélectionnée. */
+  --background-state-disabled: #f4f4f3; /* Fond d'un contrôle désactivé. */
+  --background-danger-default: #c94a4a; /* Bouton destructif. */
+  --background-danger-hover: #9a3030; /* Bouton destructif au survol. */
+  --background-status-error: #f8eaea; /* Fond d'un tag ou d'un message d'erreur. */
+  --background-status-success: #e8f1eb; /* Fond d'un tag ou d'un message de réussite. */
+  --background-status-warning: #f7f0e4; /* Fond d'un tag d'avertissement. */
+  --background-control-track: #e5e5e3; /* Rail d'un interrupteur éteint. */
+  --foreground-neutral-default: #1f1f1e; /* Texte courant. */
+  --foreground-neutral-muted: #666663; /* Texte secondaire, libellés en ligne, placeholders. Au moins 4,5:1 sur tous les fonds clairs, y compris selected (Figma : #737370, foncé pour le contraste). */
+  --foreground-neutral-disabled: #a3a3a0; /* Texte d'un contrôle désactivé (décoratif, pas de seuil de contraste). */
+  --foreground-inverse-default: #ffffff; /* Texte sur fond action ou inverse. */
+  --foreground-inverse-muted: #c7c7c4; /* Texte secondaire sur fond inverse. */
+  --foreground-status-error: #9a3030; /* Texte d'erreur. */
+  --foreground-status-success: #28643f; /* Texte de réussite. */
+  --foreground-status-warning: #855d1c; /* Texte d'avertissement. */
+  --border-neutral-default: #c7c7c4; /* Contour d'un champ ou d'un bouton tertiaire. */
+  --border-neutral-subtle: #e5e5e3; /* Séparateurs, contours discrets. */
+  --border-neutral-strong: #737370; /* Contour appuyé (chip Outline Strong). */
+  --border-action-default: #1f1f1e; /* Contour du bouton secondaire. */
+  --border-action-hover: #2e2e2d; /* Contour au survol. */
+  --border-action-active: #060605; /* Contour enfoncé. */
+  --border-state-focus: #737370; /* Contour de focus clavier. */
+  --border-state-disabled: #a3a3a0; /* Contour désactivé. */
+  --border-danger-default: #c94a4a; /* Contour du bouton destructif. */
+  --border-danger-hover: #9a3030; /* Contour d'un champ en erreur. */
+  --border-danger-focus: #762525; /* Focus du bouton destructif. */
+  --shadow-neutral-subtle: #0000000f; /* Ombre légère des éléments posés (menu, segment actif). */
+  --palette-blue-700: #1d4ed8; /* Avatar bleu. */
+  --palette-green-700: #437654; /* Avatar vert. */
+  --palette-amber-700: #94703a; /* Avatar ambre. */
+  --palette-red-700: #9a3030; /* Avatar rouge. */
+  --family-interface: 'Inter', ui-sans-serif, system-ui, sans-serif; /* Toute l'interface. */
+  --family-brand: 'Lora', Georgia, serif; /* Logotype uniquement. */
+  --size-010: 10px;
+  --size-012: 12px;
+  --size-013: 13px;
+  --size-016: 16px;
+  --line-height-012: 12px;
+  --line-height-016: 16px;
+  --line-height-018: 18px;
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --space-000: 0px;
+  --space-002: 2px;
+  --space-004: 4px;
+  --space-006: 6px;
+  --space-008: 8px;
+  --space-012: 12px;
+  --space-016: 16px;
+  --space-024: 24px;
+  --space-032: 32px;
+  --space-040: 40px;
+  --radius-004: 4px; /* Boutons, champs, tags. */
+  --radius-006: 6px; /* Large select, menus, segmenté. */
+  --radius-008: 8px; /* Panneaux flottants. */
+  --radius-full: 9999px; /* Avatars, interrupteurs. */
+  --motion-ease-out: cubic-bezier(0.2, 0, 0, 1); /* Repris du mode avancé de pure-watch. */
+  --motion-duration-fast: 160ms;
+}
+
+/* 01 · Brand/Wordmark · 16-18 */
+.leika-text-brand-wordmark {
+  font-family: var(--family-brand);
+  font-size: var(--size-016);
+  line-height: var(--line-height-018);
+  font-weight: var(--weight-semibold);
+}
+/* 03 · Text/Compact · 13-18 — texte de lecture dense. */
+.leika-text-compact {
+  font-family: var(--family-interface);
+  font-size: var(--size-013);
+  line-height: var(--line-height-018);
+  font-weight: var(--weight-regular);
+}
+/* 04 · Interface/Label · 12-16 — boutons, champs, lignes. */
+.leika-text-label {
+  font-family: var(--family-interface);
+  font-size: var(--size-012);
+  line-height: var(--line-height-016);
+  font-weight: var(--weight-regular);
+}
+/* 04 · Interface/Label strong · 12-16 — titres de section, élément sélectionné. */
+.leika-text-label-strong {
+  font-family: var(--family-interface);
+  font-size: var(--size-012);
+  line-height: var(--line-height-016);
+  font-weight: var(--weight-semibold);
+}
+/* 04 · Interface/Caption · 10-16 — aides, messages d'erreur, détails. */
+.leika-text-caption {
+  font-family: var(--family-interface);
+  font-size: var(--size-010);
+  line-height: var(--line-height-012);
+  font-weight: var(--weight-regular);
+}
