@@ -25,6 +25,18 @@ describe('jetons', () => {
     expect(css).toBe(render(tokens));
   });
 
+  it('chaque style de texte pointe vers des jetons existants', () => {
+    const f = tokens.font as Record<string, Record<string, unknown>>;
+    for (const [name, style] of Object.entries(tokens.text)) {
+      if (name.startsWith('$')) continue;
+      const v = (style as { $value: { family: string; size: string; lineHeight: string; weight: string } }).$value;
+      expect(f.family![v.family], `${name} : famille`).toBeDefined();
+      expect(f.size![v.size], `${name} : taille`).toBeDefined();
+      expect(f['line-height']![v.lineHeight], `${name} : interligne`).toBeDefined();
+      expect(f.weight![v.weight], `${name} : graisse`).toBeDefined();
+    }
+  });
+
   it('chaque jeton a une valeur', () => {
     for (const [path, token] of flatten(tokens)) {
       expect(token.$value, path.join('.')).toBeTruthy();

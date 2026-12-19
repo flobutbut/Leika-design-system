@@ -21,6 +21,9 @@ d'écran, pas de logique métier.
 - Accessibilité : contrôles natifs dès que possible, libellé relié au champ, erreur reliée
   par `aria-describedby`, navigation au clavier dans les groupes (flèches), focus visible.
   Un texte secondaire prend `--foreground-neutral-muted`, jamais une opacité.
+- Deux échelles de texte : dense (`label`, `compact`, `caption`) pour les outils experts,
+  confort (`comfort-*`) pour les produits grand public. Un produit en choisit une ; aucune
+  taille de police en dur, toujours un style ou un jeton `--size-*`.
 - Svelte 5 en runes : `$props`, `$state`, `$derived`, `$bindable`, snippets. Classes
   conditionnelles par `class={[...]}`, pas `class:`.
 
