@@ -147,9 +147,11 @@
     --button-border: var(--border-danger-hover);
   }
 
-  /* Focus clavier : le contour passe à la couleur de focus, comme dans le Figma. */
+  /* Focus clavier : le contour passe à la couleur de focus, comme dans le Figma, et un anneau
+     de 2 px s'ajoute autour : sur un bouton plein, le contour seul ne se voyait pas. */
   .leika-button:focus-visible {
-    outline: none;
+    outline: 2px solid var(--border-state-focus);
+    outline-offset: 1px;
     --button-border: var(--border-state-focus);
   }
   .danger:focus-visible {

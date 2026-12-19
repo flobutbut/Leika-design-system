@@ -21,4 +21,5 @@ export { default as TreeRow } from './components/TreeRow.svelte';
 export { default as ListItem } from './components/ListItem.svelte';
 export { default as Avatar } from './components/Avatar.svelte';
 export { default as Wordmark } from './components/Wordmark.svelte';
-export { default as Icon, type IconName } from './icons/Icon.svelte';
+export { default as Icon } from './icons/Icon.svelte';
+export { ICONS, type IconName } from './icons/icons';

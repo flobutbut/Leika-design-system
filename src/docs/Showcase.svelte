@@ -4,8 +4,9 @@
   import {
     Avatar, Button, Checkbox, Chip, Divider, Feedback, Icon, ListHeader, ListItem, Menu,
     MenuOption, SearchField, SegmentedControl, Select, Switch, Tabs, Tag, TextField, TreeRow,
-    Wordmark,
+    Wordmark, ICONS, type IconName,
   } from '../lib';
+  const iconNames = Object.keys(ICONS) as IconName[];
 
   const variants = ['primary', 'secondary', 'tertiary', 'ghost', 'danger'] as const;
   const sizes = ['large', 'default', 'compact'] as const;
@@ -203,6 +204,15 @@
   </section>
 
   <section>
+    <h2>Icônes · Line Awesome (Icons8)</h2>
+    <div class="icons">
+      {#each iconNames as name (name)}
+        <div class="icon-cell"><Icon {name} size={24} /><span class="muted">{name}</span></div>
+      {/each}
+    </div>
+  </section>
+
+  <section>
     <h2>Couleurs</h2>
     <div class="swatches">
       {#each colors as [name, token] (name)}
@@ -291,6 +301,18 @@
     padding: var(--space-008);
     border: 1px solid var(--border-neutral-subtle);
     border-radius: var(--radius-006);
+  }
+  .icons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: var(--space-012);
+  }
+  .icon-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-006);
+    font-size: var(--size-010);
   }
   .swatches {
     display: grid;

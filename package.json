@@ -24,6 +24,7 @@
     "dev": "vite",
     "build": "vite build",
     "tokens": "node scripts/build-tokens.mjs",
+    "icons": "node scripts/build-icons.mjs",
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "test": "vitest run"
   },
@@ -39,6 +40,7 @@
     "@tsconfig/svelte": "^5.0.9",
     "@types/node": "^26.6.12",
     "jsdom": "^31.3.0",
+    "line-awesome": "^2.1.0",
     "svelte": "^5.62.0",
     "svelte-check": "^4.8.1",
     "typescript": "~6.0.3",

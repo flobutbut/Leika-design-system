@@ -3,6 +3,7 @@
 </script>
 
 <script lang="ts">
+  import Icon from '../icons/Icon.svelte';
   /**
    * Onglets. Figma : « Tab/Content » (40 px) et « Tab/Files » (40 px, fermable). Rendus à
    * vérifier contre le Figma.
@@ -66,9 +67,7 @@
       </button>
       {#if variant === 'files' && tab.closable !== false && onclose}
         <button type="button" class="close" aria-label="Fermer {tab.label}" onclick={() => onclose(tab.value)}>
-          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"
-            ><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg
-          >
+          <Icon name="close" size={12} />
         </button>
       {/if}
     </div>

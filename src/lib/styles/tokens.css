@@ -18,7 +18,7 @@
   --background-status-warning: #f7f0e4; /* Fond d'un tag d'avertissement. */
   --background-control-track: #e5e5e3; /* Rail d'un interrupteur éteint. */
   --foreground-neutral-default: #1f1f1e; /* Texte courant. */
-  --foreground-neutral-muted: #737370; /* Texte secondaire, libellés en ligne, placeholders. 4,8:1 sur blanc. */
+  --foreground-neutral-muted: #666663; /* Texte secondaire, libellés en ligne, placeholders. Au moins 4,5:1 sur tous les fonds clairs, y compris selected (Figma : #737370, foncé pour le contraste). */
   --foreground-neutral-disabled: #a3a3a0; /* Texte d'un contrôle désactivé (décoratif, pas de seuil de contraste). */
   --foreground-inverse-default: #ffffff; /* Texte sur fond action ou inverse. */
   --foreground-inverse-muted: #c7c7c4; /* Texte secondaire sur fond inverse. */

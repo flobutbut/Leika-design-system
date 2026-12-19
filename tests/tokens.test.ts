@@ -36,6 +36,9 @@ describe('jetons', () => {
       ['texte / surface', c.foreground.neutral.default.$value, c.background.surface.default.$value],
       ['texte / canevas', c.foreground.neutral.default.$value, c.background.surface.muted.$value],
       ['secondaire / surface', c.foreground.neutral.muted.$value, c.background.surface.default.$value],
+      ['secondaire / subtle (champs Filled)', c.foreground.neutral.muted.$value, c.background.surface.subtle.$value],
+      ['secondaire / canevas (segmenté, chips)', c.foreground.neutral.muted.$value, c.background.surface.muted.$value],
+      ['secondaire / ligne sélectionnée', c.foreground.neutral.muted.$value, c.background.state.selected.$value],
       ['danger : texte blanc', c.foreground.inverse.default.$value, c.background.danger.default.$value],
       ['inverse / action', c.foreground.inverse.default.$value, c.background.action.default.$value],
       ['erreur / fond erreur', c.foreground.status.error.$value, c.background.status.error.$value],
@@ -47,11 +50,9 @@ describe('jetons', () => {
     }
   });
 
-  it('constat : le texte secondaire sur fond subtle (champs Filled) reste sous 4,5:1', () => {
-    // 4,3:1 : libellés en ligne et placeholders des champs Filled. Point ouvert, à trancher
-    // dans le Figma (foncer foreground/neutral/muted ou éclaircir background/surface/subtle).
-    // Si ce test échoue, le point est réglé : passer la paire dans le test précédent.
-    const ratio = contrast(c.foreground.neutral.muted.$value, c.background.surface.subtle.$value);
-    expect(ratio).toBeLessThan(4.5);
+  it('le focus se distingue à 3:1 au moins du fond de page', () => {
+    for (const bg of [c.background.surface.default.$value, c.background.surface.muted.$value]) {
+      expect(contrast(c.border.state.focus.$value, bg)).toBeGreaterThanOrEqual(3);
+    }
   });
 });

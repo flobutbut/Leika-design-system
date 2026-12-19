@@ -9,6 +9,8 @@ d'écran, pas de logique métier.
   composant : utiliser les variables de `src/lib/styles/tokens.css`. Seules exceptions
   admises : les dimensions propres d'un contrôle (hauteur de 24, 32, 36 px, taille d'une
   pastille), qui viennent du Figma.
+- Icônes : Line Awesome (Icons8), extraites par `scripts/build-icons.mjs` ; ne jamais
+  dessiner un pictogramme à la main.
 - Pour changer un jeton, modifier `tokens/tokens.json`, puis lancer `npm run tokens`. Ne
   jamais éditer `tokens.css` à la main.
 - Les noms des jetons suivent les variables du Figma « Composants ». Un nouveau jeton

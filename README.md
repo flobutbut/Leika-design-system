@@ -84,7 +84,7 @@ Un test vérifie que le CSS est à jour et que les paires texte / fond tiennent 
 | `ListItem` | Bench/Calibre | ligne à deux niveaux avec état |
 | `Avatar` | Avatar | personne ou entreprise |
 | `Wordmark` | Logo | logotype texte |
-| `Icon` | Icônes | pictogrammes (provisoires) |
+| `Icon` | Icônes | pictogrammes Line Awesome (Icons8) |
 
 Chaque composant documente son usage en tête de fichier. La page de démonstration montre
 tous les états :
@@ -94,17 +94,23 @@ npm install
 npm run dev
 ```
 
-## Points ouverts
+## Icônes
 
-- **Icônes provisoires** : `Icon` dessine quelques glyphes génériques en attendant l'export
-  SVG de la section « 02 · Icônes » du Figma. Les noms resteront, le dessin changera.
-- **À vérifier contre le Figma** (lus sans le détail des calques, faute d'appels Figma
-  disponibles) : Switch, Checkbox, SegmentedControl, Chip, Tag (Accent), Feedback, Tabs,
-  Menu et MenuOption, Button large.
-- **Contraste** : `--foreground-neutral-muted` sur `--background-surface-subtle` lit à
-  4,3:1, sous le seuil AA. Cela touche les libellés et placeholders des champs Filled.
-- **Focus** : le Figma marque le focus par un contour d'un pixel en `#737370`. Sur un
-  bouton primaire noir, il se voit à peine au clavier.
+Les pictogrammes viennent de [Line Awesome](https://icons8.com/line-awesome), la
+bibliothèque libre d'Icons8 (licence MIT). Seules les icônes listées dans
+`scripts/build-icons.mjs` sont embarquées ; pour en ajouter une, ajouter une ligne puis :
+
+```sh
+npm run icons
+```
+
+## Écarts avec le Figma
+
+- `--foreground-neutral-muted` passe de `#737370` à `#666663` : il tient 4,5:1 sur tous les
+  fonds clairs, y compris les champs Filled, le canevas et les lignes sélectionnées. La
+  variable Figma est à aligner.
+- Le focus des boutons ajoute un anneau de 2 px à la couleur de focus : sur un bouton plein,
+  le contour d'un pixel du Figma ne se voyait pas.
 
 ## Vérifier
 
