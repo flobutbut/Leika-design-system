@@ -50,7 +50,6 @@
   --size-016: 16px;
   --size-020: 20px; /* Échelle confort. */
   --size-024: 24px; /* Échelle confort. */
-  --size-032: 32px; /* Échelle confort. */
   --line-height-012: 12px;
   --line-height-016: 16px;
   --line-height-018: 18px;
@@ -58,7 +57,6 @@
   --line-height-024: 24px; /* Échelle confort. */
   --line-height-028: 28px; /* Échelle confort. */
   --line-height-032: 32px; /* Échelle confort. */
-  --line-height-040: 40px; /* Échelle confort. */
   --weight-regular: 400;
   --weight-semibold: 600;
   --space-000: 0px;
@@ -114,45 +112,45 @@
   line-height: var(--line-height-012);
   font-weight: var(--weight-regular);
 }
-/* Confort · Display · 32-40 — titre d'un écran d'accueil, une fois par écran. */
+/* Confort · Display · 24-32 — titre d'un écran d'accueil, une fois par écran. */
 .leika-text-comfort-display {
-  font-family: var(--family-interface);
-  font-size: var(--size-032);
-  line-height: var(--line-height-040);
-  font-weight: var(--weight-semibold);
-}
-/* Confort · Title · 24-32 — titre de page. */
-.leika-text-comfort-title {
   font-family: var(--family-interface);
   font-size: var(--size-024);
   line-height: var(--line-height-032);
   font-weight: var(--weight-semibold);
 }
-/* Confort · Heading · 20-28 — titre de bloc. */
-.leika-text-comfort-heading {
+/* Confort · Title · 20-28 — titre de page. */
+.leika-text-comfort-title {
   font-family: var(--family-interface);
   font-size: var(--size-020);
   line-height: var(--line-height-028);
   font-weight: var(--weight-semibold);
 }
-/* Confort · Lead · 16-24 — la phrase à lire en premier (question, prochaine action). */
-.leika-text-comfort-lead {
+/* Confort · Heading · 16-24 — titre de bloc. */
+.leika-text-comfort-heading {
   font-family: var(--family-interface);
   font-size: var(--size-016);
   line-height: var(--line-height-024);
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-semibold);
 }
-/* Confort · Body · 14-20 — texte courant des produits grand public. */
-.leika-text-comfort-body {
+/* Confort · Lead · 14-20 — la phrase à lire en premier (question, prochaine action). */
+.leika-text-comfort-lead {
   font-family: var(--family-interface);
   font-size: var(--size-014);
   line-height: var(--line-height-020);
   font-weight: var(--weight-regular);
 }
-/* Confort · Body strong · 14-20 — noms, libellés à repérer. */
+/* Confort · Body · 13-20 — texte courant des produits grand public. */
+.leika-text-comfort-body {
+  font-family: var(--family-interface);
+  font-size: var(--size-013);
+  line-height: var(--line-height-020);
+  font-weight: var(--weight-regular);
+}
+/* Confort · Body strong · 13-20 — noms, libellés à repérer. */
 .leika-text-comfort-body-strong {
   font-family: var(--family-interface);
-  font-size: var(--size-014);
+  font-size: var(--size-013);
   line-height: var(--line-height-020);
   font-weight: var(--weight-semibold);
 }

@@ -68,16 +68,16 @@ Un test vérifie que le CSS est à jour et que les paires texte / fond tiennent 
 Leika a deux échelles. Un produit en choisit une et s'y tient.
 
 - **Dense** (12 px de base) : pour les outils experts où l'on veut beaucoup d'information à l'écran, comme le mode avancé de pure-watch.
-- **Confort** (14 px de base) : pour les produits grand public, qu'on lit plus qu'on ne manipule.
+- **Confort** (13 px de base, interligne 20) : pour les produits grand public, qu'on lit plus qu'on ne manipule.
 
 | Style | Taille / interligne | Usage |
 | --- | --- | --- |
-| `comfort-display` | 32 / 40, semibold | titre d'un écran d'accueil, une fois par écran |
-| `comfort-title` | 24 / 32, semibold | titre de page |
-| `comfort-heading` | 20 / 28, semibold | titre de bloc |
-| `comfort-lead` | 16 / 24 | la phrase à lire en premier |
-| `comfort-body` | 14 / 20 | texte courant |
-| `comfort-body-strong` | 14 / 20, semibold | noms, libellés à repérer |
+| `comfort-display` | 24 / 32, semibold | titre d'un écran d'accueil, une fois par écran |
+| `comfort-title` | 20 / 28, semibold | titre de page |
+| `comfort-heading` | 16 / 24, semibold | titre de bloc |
+| `comfort-lead` | 14 / 20 | la phrase à lire en premier |
+| `comfort-body` | 13 / 20 | texte courant |
+| `comfort-body-strong` | 13 / 20, semibold | noms, libellés à repérer |
 | `comfort-caption` | 12 / 16 | dates, métadonnées, aides |
 
 Les composants gardent leurs tailles quelle que soit l'échelle.

@@ -236,12 +236,12 @@
 
   <section>
     <h2>Typographie · échelle confort</h2>
-    <p class="leika-text-comfort-display">Display · 32-40</p>
-    <p class="leika-text-comfort-title">Title · 24-32</p>
-    <p class="leika-text-comfort-heading">Heading · 20-28</p>
-    <p class="leika-text-comfort-lead">Lead · 16-24 — la phrase à lire en premier.</p>
-    <p class="leika-text-comfort-body">Body · 14-20 — texte courant des produits grand public.</p>
-    <p class="leika-text-comfort-body-strong">Body strong · 14-20 — noms, libellés à repérer.</p>
+    <p class="leika-text-comfort-display">Display · 24-32</p>
+    <p class="leika-text-comfort-title">Title · 20-28</p>
+    <p class="leika-text-comfort-heading">Heading · 16-24</p>
+    <p class="leika-text-comfort-lead">Lead · 14-20 — la phrase à lire en premier.</p>
+    <p class="leika-text-comfort-body">Body · 13-20 — texte courant des produits grand public.</p>
+    <p class="leika-text-comfort-body-strong">Body strong · 13-20 — noms, libellés à repérer.</p>
     <p class="leika-text-comfort-caption">Caption · 12-16 — dates, métadonnées, aides.</p>
   </section>
 </main>
