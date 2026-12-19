@@ -1,0 +1,48 @@
+{
+  "name": "@flobutbut/leika",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Leika — design system personnel : jetons et composants de base Svelte 5.",
+  "type": "module",
+  "svelte": "./src/lib/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/lib/index.ts",
+      "svelte": "./src/lib/index.ts",
+      "default": "./src/lib/index.ts"
+    },
+    "./tokens.css": "./src/lib/styles/tokens.css",
+    "./base.css": "./src/lib/styles/base.css",
+    "./fonts.css": "./src/lib/styles/fonts.css",
+    "./tokens.json": "./tokens/tokens.json"
+  },
+  "files": [
+    "src/lib",
+    "tokens"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "tokens": "node scripts/build-tokens.mjs",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "svelte": "^5.0.0"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.2.0",
+    "@fontsource/lora": "^5.2.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tsconfig/svelte": "^5.0.9",
+    "@types/node": "^26.6.12",
+    "jsdom": "^31.3.0",
+    "svelte": "^5.62.0",
+    "svelte-check": "^4.8.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

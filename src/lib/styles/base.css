@@ -1,0 +1,27 @@
+/* Socle commun : à importer une fois dans l'application, après tokens.css.
+   Les composants Leika héritent de la police et de la couleur posées ici. */
+@layer leika.base {
+  :root {
+    font-family: var(--family-interface);
+    font-size: var(--size-012);
+    line-height: var(--line-height-016);
+    color: var(--foreground-neutral-default);
+    background: var(--background-surface-muted);
+    -webkit-font-smoothing: antialiased;
+  }
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+}

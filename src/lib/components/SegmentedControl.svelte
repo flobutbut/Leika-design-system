@@ -1,0 +1,93 @@
+<script lang="ts" module>
+  export type Segment = { value: string; label: string; icon?: import('svelte').Snippet };
+</script>
+
+<script lang="ts">
+  /**
+   * Contrôle segmenté. Figma : « Segmented control » (36 px) et « .Segmented control/item »
+   * (28 px, Off / On). Rendu de l'état On à vérifier contre le Figma.
+   * Usage : basculer entre des vues d'une même donnée (Kanban, Frise, Liste). Deux à cinq
+   * segments, libellés courts. Se comporte comme un groupe radio au clavier.
+   */
+  type Props = {
+    value?: string;
+    segments: Segment[];
+    label: string;
+    class?: string;
+    onchange?: (value: string) => void;
+  };
+
+  let { value = $bindable(''), segments, label, class: className = '', onchange }: Props = $props();
+
+  function select(next: string) {
+    value = next;
+    onchange?.(next);
+  }
+
+  function onkeydown(event: KeyboardEvent) {
+    const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    if (!step) return;
+    event.preventDefault();
+    const index = segments.findIndex((s) => s.value === value);
+    const next = segments[(index + step + segments.length) % segments.length];
+    if (!next) return;
+    select(next.value);
+    (event.currentTarget as HTMLElement)
+      .querySelector<HTMLElement>(`[data-value="${CSS.escape(next.value)}"]`)
+      ?.focus();
+  }
+</script>
+
+<div class="leika-segmented {className}" role="radiogroup" aria-label={label} tabindex="-1" {onkeydown}>
+  {#each segments as segment (segment.value)}
+    <button class={{ 'on': segment.value === value }}
+      type="button"
+      role="radio"
+      aria-checked={segment.value === value}
+      tabindex={segment.value === value ? 0 : -1}
+      data-value={segment.value}
+      onclick={() => select(segment.value)}
+    >
+      {#if segment.icon}{@render segment.icon()}{/if}
+      {segment.label}
+    </button>
+  {/each}
+</div>
+
+<style>
+  .leika-segmented {
+    display: inline-flex;
+    gap: var(--space-002);
+    height: 36px;
+    padding: var(--space-004);
+    border-radius: var(--radius-006);
+    background: var(--background-surface-muted);
+  }
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-006);
+    height: 28px;
+    margin: 0;
+    padding: 0 var(--space-012);
+    border: 1px solid transparent;
+    border-radius: var(--radius-004);
+    background: none;
+    color: var(--foreground-neutral-muted);
+    font-size: var(--size-012);
+    line-height: var(--line-height-016);
+    cursor: pointer;
+  }
+  button:hover:not(.on) {
+    background: var(--background-state-hover);
+  }
+  button.on {
+    background: var(--background-surface-default);
+    color: var(--foreground-neutral-default);
+    box-shadow: 0 1px 2px var(--shadow-neutral-subtle);
+  }
+  button:focus-visible {
+    outline: none;
+    border-color: var(--border-state-focus);
+  }
+</style>

@@ -1,0 +1,24 @@
+// Leika — point d'entrée. Importer aussi, une fois dans l'application :
+//   import '@flobutbut/leika/fonts.css';
+//   import '@flobutbut/leika/tokens.css';
+//   import '@flobutbut/leika/base.css';
+export { default as Button } from './components/Button.svelte';
+export { default as TextField } from './components/TextField.svelte';
+export { default as SearchField } from './components/SearchField.svelte';
+export { default as Select, type SelectOption } from './components/Select.svelte';
+export { default as Switch } from './components/Switch.svelte';
+export { default as Checkbox } from './components/Checkbox.svelte';
+export { default as SegmentedControl, type Segment } from './components/SegmentedControl.svelte';
+export { default as Chip } from './components/Chip.svelte';
+export { default as Tag } from './components/Tag.svelte';
+export { default as Feedback } from './components/Feedback.svelte';
+export { default as Tabs, type Tab } from './components/Tabs.svelte';
+export { default as ListHeader } from './components/ListHeader.svelte';
+export { default as Divider } from './components/Divider.svelte';
+export { default as Menu } from './components/Menu.svelte';
+export { default as MenuOption } from './components/MenuOption.svelte';
+export { default as TreeRow } from './components/TreeRow.svelte';
+export { default as ListItem } from './components/ListItem.svelte';
+export { default as Avatar } from './components/Avatar.svelte';
+export { default as Wordmark } from './components/Wordmark.svelte';
+export { default as Icon, type IconName } from './icons/Icon.svelte';
