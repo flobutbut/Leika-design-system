@@ -181,6 +181,10 @@
     line-height: inherit;
     resize: vertical;
   }
+  /* Même hauteur pour tous les types : un champ date natif est sinon plus haut que les autres. */
+  input {
+    height: var(--line-height-016);
+  }
   input::placeholder,
   textarea::placeholder {
     color: var(--foreground-neutral-muted);
