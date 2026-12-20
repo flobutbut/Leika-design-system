@@ -21,7 +21,7 @@
   --background-status-warning: light-dark(#f7f0e4, #362b19); /* Fond d'un tag d'avertissement. */
   --background-control-track: light-dark(#e5e5e3, #3d3d3b); /* Rail d'un interrupteur éteint. */
   --background-control-thumb: light-dark(#ffffff, #d6d6d3); /* Pastille d'un interrupteur éteint. Allumé, elle prend foreground/inverse/default. */
-  --foreground-neutral-default: light-dark(#1f1f1e, #d1d1ce); /* Texte courant. En sombre, un blanc cassé (≈11:1) : un blanc pur éblouit à la lecture. */
+  --foreground-neutral-default: light-dark(#1f1f1e, #e0e0dd); /* Texte courant. En sombre, un blanc cassé (≈13:1) : un blanc pur éblouit à la lecture. */
   --foreground-neutral-muted: light-dark(#666663, #999996); /* Texte secondaire, libellés en ligne, placeholders. Au moins 4,5:1 sur tous les fonds, dans les deux thèmes, y compris selected (Figma : #737370, foncé pour le contraste). */
   --foreground-neutral-disabled: light-dark(#a3a3a0, #5e5e5b); /* Texte d'un contrôle désactivé (décoratif, pas de seuil de contraste). */
   --foreground-inverse-default: light-dark(#ffffff, #1f1f1e); /* Texte sur fond action ou inverse. */
