@@ -110,7 +110,7 @@ Les composants gardent leurs tailles quelle que soit l'échelle.
 | `Menu`, `MenuOption` | menu, Option | liste d'actions ou de choix |
 | `TreeRow` | Arbre/Ligne | navigation hiérarchique |
 | `ListItem` | Bench/Calibre | ligne à deux niveaux avec état |
-| `Avatar` | Avatar | personne ou entreprise |
+| `Avatar` | Avatar | personne ou entreprise ; initiales, ou photo et logo (`src`, `shape="square"`) |
 | `Wordmark` | Logo | logotype texte |
 | `Icon` | Icônes | pictogrammes Material Symbols Rounded |
 
