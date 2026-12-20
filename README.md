@@ -96,6 +96,7 @@ Les composants gardent leurs tailles quelle que soit l'échelle.
 | `Chip` | Chip | étiquette descriptive, filtre retirable |
 | `Tag` | Tag | état qui a un sens |
 | `Feedback` | Feedback | résultat d'une action ou d'une synchronisation |
+| `Toast`, `Toaster` | (pas de Figma) | tâche longue en cours, terminée ou en échec, posée au-dessus de la page sans la décaler |
 | `Tabs` | Tab/Content, Tab/Files | sections d'une fiche, fiches ouvertes |
 | `ListHeader` | List header | titre de colonne ou de groupe |
 | `Divider` | Divider | séparateur |

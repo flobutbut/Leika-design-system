@@ -3,7 +3,7 @@
   import tokens from '../../tokens/tokens.json';
   import {
     Avatar, Button, Checkbox, Chip, Divider, Feedback, Icon, ListHeader, ListItem, Menu,
-    MenuOption, SearchField, SegmentedControl, Select, Switch, Tabs, Tag, TextField, TreeRow,
+    MenuOption, SearchField, SegmentedControl, Select, Switch, Tabs, Tag, TextField, Toast, TreeRow,
     Wordmark, ICONS, type IconName,
   } from '../lib';
   const iconNames = Object.keys(ICONS) as IconName[];
@@ -141,6 +141,13 @@
       </Feedback>
       <Feedback kind="loading">Vérification des offres en cours…</Feedback>
       <Feedback kind="success">12 offres vérifiées, 1 fermée depuis hier.</Feedback>
+    </div>
+    <div class="stack">
+      <Toast kind="loading" title="Portrait de Qovery en cours">L'IA cherche sur le web, compte une à deux minutes.</Toast>
+      <Toast kind="success" title="Portrait de Qovery prêt" onclose={() => {}}>
+        {#snippet action()}<Button variant="secondary" size="compact">Ouvrir la fiche</Button>{/snippet}
+      </Toast>
+      <Toast kind="error" title="La lecture de l'offre a échoué" onclose={() => {}}>Crédit API épuisé.</Toast>
     </div>
   </section>
 
