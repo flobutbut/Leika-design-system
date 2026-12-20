@@ -211,7 +211,7 @@
   </section>
 
   <section>
-    <h2>Icônes · Line Awesome (Icons8)</h2>
+    <h2>Icônes · Material Symbols Rounded</h2>
     <div class="icons">
       {#each iconNames as name (name)}
         <div class="icon-cell"><Icon {name} size={24} /><span class="muted">{name}</span></div>

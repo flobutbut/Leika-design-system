@@ -4,7 +4,7 @@
 
 <script lang="ts">
   /**
-   * Pictogramme. Les dessins viennent de Line Awesome (Icons8, MIT), extraits par
+   * Pictogramme. Les dessins viennent de Material Symbols Rounded (Google, Apache 2.0), extraits par
    * scripts/build-icons.mjs : seules les icônes listées dans ce script sont embarquées.
    * Usage : toujours décoratif (aria-hidden). Un bouton sans libellé porte son aria-label.
    * Tailles courantes : 16 (contrôles compacts), 18 (boutons), 20 (large select), 24.

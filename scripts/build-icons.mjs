@@ -1,79 +1,93 @@
-// Génère src/lib/icons/icons.ts : les pictogrammes de Leika, tirés de Line Awesome
-// (bibliothèque d'Icons8, licence MIT). Pour ajouter une icône : une ligne dans ICONS
-// (nom Leika → nom Line Awesome, voir https://icons8.com/line-awesome), puis `npm run icons`.
+// Génère src/lib/icons/icons.ts : les pictogrammes de Leika, tirés de Material Symbols Rounded
+// (Google, licence Apache 2.0), graisse 400, contour (variante « outline » quand elle existe).
+// Pour ajouter une icône : une ligne dans ICONS (nom Leika → nom Iconify, voir
+// https://fonts.google.com/icons?icon.style=Rounded ; suffixe -rounded ou -outline-rounded), puis `npm run icons`.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 export const ICONS = {
   // Navigation et structure (section « 02 · Icônes » du Figma).
-  home: 'home-solid',
-  'book-open': 'book-open-solid',
-  'file-text': 'file-alt',
-  users: 'users-solid',
-  user: 'user',
-  briefcase: 'briefcase-solid',
-  building: 'building',
-  calendar: 'calendar-alt',
-  chat: 'comment-alt',
-  mail: 'envelope',
-  panel: 'columns-solid',
-  kanban: 'columns-solid',
-  timeline: 'stream-solid',
-  'grid-view': 'th-large-solid',
-  'view-list': 'list-solid',
-  filter: 'filter-solid',
-  palette: 'palette-solid',
-  sun: 'sun',
-  moon: 'moon',
-  'account-balance': 'university-solid',
-  maximize: 'expand-solid',
-  'window-modal': 'window-restore',
-  'window-full': 'window-maximize',
-  'window-panel': 'columns',
-  play: 'play-solid',
-  layers: 'layer-group-solid',
-  link: 'link-solid',
-  'external-link': 'external-link-alt-solid',
-  eye: 'eye',
-  lock: 'lock-solid',
+  home: 'home-outline-rounded',
+  'book-open': 'menu-book-outline-rounded',
+  'file-text': 'description-outline-rounded',
+  users: 'group-outline-rounded',
+  user: 'person-outline-rounded',
+  briefcase: 'work-outline-rounded',
+  building: 'apartment-rounded',
+  calendar: 'calendar-month-outline-rounded',
+  chat: 'chat-outline-rounded',
+  mail: 'mail-outline-rounded',
+  panel: 'view-sidebar-outline-rounded',
+  kanban: 'view-kanban-outline-rounded',
+  timeline: 'view-timeline-outline-rounded',
+  'grid-view': 'grid-view-outline-rounded',
+  'view-list': 'view-list-outline-rounded',
+  filter: 'filter-alt-outline-rounded',
+  palette: 'palette-outline-rounded',
+  sun: 'light-mode-outline-rounded',
+  moon: 'dark-mode-outline-rounded',
+  'account-balance': 'account-balance-outline-rounded',
+  maximize: 'open-in-full-rounded',
+  'window-modal': 'dialogs-outline-rounded',
+  'window-full': 'web-asset-outline-rounded',
+  'window-panel': 'dock-to-right-outline-rounded',
+  play: 'play-arrow-outline-rounded',
+  layers: 'layers-outline-rounded',
+  link: 'link-rounded',
+  'external-link': 'open-in-new-rounded',
+  eye: 'visibility-outline-rounded',
+  lock: 'lock-outline-rounded',
   // Actions.
-  plus: 'plus-solid',
-  minus: 'minus-solid',
-  close: 'times-solid',
-  search: 'search-solid',
-  check: 'check-solid',
-  edit: 'pen-solid',
-  trash: 'trash-alt',
-  undo: 'undo-solid',
-  redo: 'redo-solid',
-  sync: 'sync-solid',
-  'menu-dot': 'ellipsis-h-solid',
+  plus: 'add-rounded',
+  minus: 'remove-rounded',
+  close: 'close-rounded',
+  search: 'search-rounded',
+  check: 'check-rounded',
+  edit: 'edit-outline-rounded',
+  trash: 'delete-outline-rounded',
+  undo: 'undo-rounded',
+  redo: 'redo-rounded',
+  sync: 'sync-rounded',
+  'menu-dot': 'more-horiz-rounded',
   // Directions.
-  'chevron-down': 'angle-down-solid',
-  'chevron-right': 'angle-right-solid',
-  'chevron-left': 'angle-left-solid',
-  'arrow-right': 'arrow-right-solid',
+  'chevron-down': 'keyboard-arrow-down-rounded',
+  'chevron-right': 'chevron-right-rounded',
+  'chevron-left': 'chevron-left-rounded',
+  'arrow-right': 'arrow-forward-rounded',
   // États.
-  alert: 'exclamation-triangle-solid',
-  valid: 'check-circle',
-  clock: 'clock',
-  bell: 'bell',
-  star: 'star',
+  alert: 'warning-outline-rounded',
+  valid: 'check-circle-outline-rounded',
+  clock: 'schedule-outline-rounded',
+  bell: 'notifications-outline-rounded',
+  star: 'star-outline-rounded',
 };
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const require = createRequire(import.meta.url);
-  const set = JSON.parse(readFileSync(require.resolve('line-awesome/lib/icons.json'), 'utf8'));
-  const resolve = (name) => set.icons[name] ?? set.icons[set.aliases?.[name]?.parent];
+  const set = JSON.parse(readFileSync(require.resolve('@iconify-json/material-symbols/icons.json'), 'utf8'));
+  const size = set.height ?? set.info?.height ?? 24;
+  // Un alias peut retourner ou pivoter l'icône dont il dérive : on applique la transformation.
+  const resolve = (name) => {
+    if (set.icons[name]) return set.icons[name];
+    const alias = set.aliases?.[name];
+    if (!alias) return null;
+    const base = resolve(alias.parent);
+    if (!base) return null;
+    const t = [];
+    if (alias.hFlip) t.push(`translate(${size} 0) scale(-1 1)`);
+    if (alias.vFlip) t.push(`translate(0 ${size}) scale(1 -1)`);
+    if (alias.rotate) t.push(`rotate(${alias.rotate * 90} ${size / 2} ${size / 2})`);
+    return t.length ? { body: `<g transform="${t.join(' ')}">${base.body}</g>` } : base;
+  };
   const entries = Object.entries(ICONS).map(([leika, la]) => {
     const icon = resolve(la);
-    if (!icon) throw new Error(`Icône Line Awesome introuvable : ${la} (pour ${leika})`);
+    if (!icon) throw new Error(`Icône Material Symbols introuvable : ${la} (pour ${leika})`);
     return `  ${JSON.stringify(leika)}: ${JSON.stringify(icon.body)},`;
   });
   const out = [
-    '// Généré par scripts/build-icons.mjs depuis Line Awesome (Icons8, MIT). Ne pas éditer.',
-    `export const ICON_VIEWBOX = '0 0 ${set.info.height} ${set.info.height}';`,
+    '// Généré par scripts/build-icons.mjs depuis Material Symbols Rounded (Google, Apache 2.0). Ne pas éditer.',
+    `export const ICON_VIEWBOX = '0 0 ${size} ${size}';`,
     'export const ICONS = {',
     ...entries,
     '} as const;',

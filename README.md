@@ -105,7 +105,7 @@ Les composants gardent leurs tailles quelle que soit l'échelle.
 | `ListItem` | Bench/Calibre | ligne à deux niveaux avec état |
 | `Avatar` | Avatar | personne ou entreprise |
 | `Wordmark` | Logo | logotype texte |
-| `Icon` | Icônes | pictogrammes Line Awesome (Icons8) |
+| `Icon` | Icônes | pictogrammes Material Symbols Rounded |
 
 Chaque composant documente son usage en tête de fichier. La page de démonstration montre
 tous les états :
@@ -117,8 +117,8 @@ npm run dev
 
 ## Icônes
 
-Les pictogrammes viennent de [Line Awesome](https://icons8.com/line-awesome), la
-bibliothèque libre d'Icons8 (licence MIT). Seules les icônes listées dans
+Les pictogrammes viennent de [Material Symbols Rounded](https://fonts.google.com/icons?icon.style=Rounded)
+(Google, licence Apache 2.0), graisse 400, en contour quand la variante existe. Seules les icônes listées dans
 `scripts/build-icons.mjs` sont embarquées ; pour en ajouter une, ajouter une ligne puis :
 
 ```sh

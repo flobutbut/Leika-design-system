@@ -36,11 +36,11 @@
     "@fontsource/lora": "^5.2.0"
   },
   "devDependencies": {
+    "@iconify-json/material-symbols": "^1.2.103",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tsconfig/svelte": "^5.0.9",
     "@types/node": "^26.6.12",
     "jsdom": "^31.3.0",
-    "line-awesome": "^2.1.0",
     "svelte": "^5.62.0",
     "svelte-check": "^4.8.1",
     "typescript": "~6.0.3",
