@@ -92,7 +92,7 @@ Les composants gardent leurs tailles quelle que soit l'échelle.
 | `Select` | Select, Field/Large select | choix unique natif ; libellé au-dessus (ou en ligne) ; Default, Filled, Ghost, Large |
 | `Switch` | Action/Switch | réglage immédiat |
 | `Checkbox` | Action/Check | choix multiple ; état « déjà » via `indeterminate` |
-| `SegmentedControl` | Segmented control | changer de vue |
+| `SegmentedControl` | Segmented control | changer de vue ; `iconOnly` sur un segment pour une icône seule (le libellé devient l’infobulle) |
 | `Chip` | Chip | étiquette descriptive, filtre retirable |
 | `Tag` | Tag | état qui a un sens |
 | `Feedback` | Feedback | résultat d'une action ou d'une synchronisation |

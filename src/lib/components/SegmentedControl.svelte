@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  export type Segment = { value: string; label: string; icon?: import('svelte').Snippet };
+  export type Segment = { value: string; label: string; icon?: import('svelte').Snippet; /** Icône seule : le libellé devient l'infobulle et le nom accessible. */ iconOnly?: boolean };
 </script>
 
 <script lang="ts">
@@ -40,16 +40,18 @@
 
 <div class="leika-segmented {className}" role="radiogroup" aria-label={label} tabindex="-1" {onkeydown}>
   {#each segments as segment (segment.value)}
-    <button class={{ 'on': segment.value === value }}
+    <button class={{ 'on': segment.value === value, 'icon-only': segment.iconOnly && !!segment.icon }}
       type="button"
       role="radio"
       aria-checked={segment.value === value}
       tabindex={segment.value === value ? 0 : -1}
       data-value={segment.value}
+      aria-label={segment.iconOnly && segment.icon ? segment.label : undefined}
+      title={segment.iconOnly && segment.icon ? segment.label : undefined}
       onclick={() => select(segment.value)}
     >
       {#if segment.icon}{@render segment.icon()}{/if}
-      {segment.label}
+      {#if !(segment.iconOnly && segment.icon)}{segment.label}{/if}
     </button>
   {/each}
 </div>
@@ -77,6 +79,9 @@
     font-size: var(--size-012);
     line-height: var(--line-height-016);
     cursor: pointer;
+  }
+  button.icon-only {
+    padding: 0 var(--space-006);
   }
   button:hover:not(.on) {
     background: var(--background-state-hover);
