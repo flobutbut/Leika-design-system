@@ -43,7 +43,7 @@
       aria-hidden="true"
       loading="lazy"
       decoding="async"
-      hidden={loaded !== src}
+      class={{ pending: loaded !== src }}
       onload={() => (loaded = src)}
       onerror={() => (failed = src)}
     />{/if}</span
@@ -51,6 +51,7 @@
 
 <style>
   .leika-avatar {
+    position: relative;
     display: inline-grid;
     place-items: center;
     flex: none;
@@ -102,5 +103,11 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
+  }
+  /* Invisible mais rendue : une image masquée par « hidden » ne se chargerait jamais en lazy. */
+  img.pending {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
   }
 </style>
