@@ -1,4 +1,5 @@
 // Génère src/lib/styles/tokens.css à partir de tokens/tokens.json.
+// Une couleur qui change en sombre porte sa valeur dans $extensions.dark ; elle sort en light-dark().
 // Les noms suivent les variables Figma : color.background.surface.default → --background-surface-default.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -27,7 +28,9 @@ export function render(tokens) {
       continue;
     }
     const comment = token.$description ? ` /* ${token.$description} */` : '';
-    lines.push(`  ${cssName(path)}: ${token.$value};${comment}`);
+    const dark = token.$extensions?.dark;
+    const value = dark ? `light-dark(${token.$value}, ${dark})` : token.$value;
+    lines.push(`  ${cssName(path)}: ${value};${comment}`);
   }
   const classes = textStyles.map(([name, { $value: v, $description }]) =>
     [
@@ -42,8 +45,17 @@ export function render(tokens) {
   );
   return [
     '/* Généré par scripts/build-tokens.mjs depuis tokens/tokens.json. Ne pas éditer. */',
+    '/* Thème : clair ou sombre selon le système. data-theme="light" ou "dark" sur <html> force',
+    '   l\'un des deux. Chaque couleur porte ses deux valeurs (light-dark) ; color-scheme choisit. */',
     ':root {',
+    '  color-scheme: light dark;',
     ...lines,
+    '}',
+    ":root[data-theme='light'] {",
+    '  color-scheme: light;',
+    '}',
+    ":root[data-theme='dark'] {",
+    '  color-scheme: dark;',
     '}',
     '',
     ...classes,

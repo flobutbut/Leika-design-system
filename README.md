@@ -30,6 +30,13 @@ import '@flobutbut/leika/tokens.css'; // variables CSS
 import '@flobutbut/leika/base.css';   // police, couleur et box-sizing hérités
 ```
 
+### Thème sombre
+
+`tokens.css` porte les deux thèmes : chaque couleur est écrite `light-dark(clair, sombre)`.
+Par défaut, la page suit le réglage du système. Pour forcer un thème, poser
+`data-theme="light"` ou `data-theme="dark"` sur `<html>` ; sans l'attribut, retour au système.
+Les composants n'ont rien à faire : ils lisent les mêmes variables dans les deux thèmes.
+
 ```svelte
 <script lang="ts">
   import { Button, Tag, TextField } from '@flobutbut/leika';

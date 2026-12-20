@@ -48,6 +48,12 @@
   .neutral {
     background: var(--background-action-default);
   }
+  .blue,
+  .green,
+  .amber,
+  .red {
+    color: var(--foreground-on-color-default);
+  }
   .blue {
     background: var(--palette-blue-700);
   }

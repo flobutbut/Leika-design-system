@@ -34,7 +34,19 @@
   let coche = $state(true);
   let ouvert = $state(true);
 
-  type Leaf = { $value: unknown; $description?: string };
+  // Thème de la page : suit le système, ou forcé par data-theme sur <html>.
+  const themes = [
+    { value: 'system', label: 'Système' },
+    { value: 'light', label: 'Clair' },
+    { value: 'dark', label: 'Sombre' },
+  ];
+  let theme = $state('system');
+  $effect(() => {
+    if (theme === 'system') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.dataset.theme = theme;
+  });
+
+  type Leaf = { $value: unknown; $description?: string; $extensions?: { dark?: string } };
   function flatten(node: Record<string, unknown>, path: string[] = []): [string, Leaf][] {
     if ('$value' in node) return [[path.join('-'), node as Leaf]];
     return Object.entries(node)
@@ -47,6 +59,7 @@
 <header class="top">
   <Wordmark />
   <span class="muted">Jetons et composants de base · v0.1</span>
+  <SegmentedControl class="theme" label="Thème" segments={themes} bind:value={theme} />
 </header>
 
 <main>
@@ -224,9 +237,9 @@
     <div class="swatches">
       {#each colors as [name, token] (name)}
         <div class="swatch">
-          <span class="chip" style:background={String(token.$value)}></span>
+          <span class="chip" style:background={`var(--${name})`}></span>
           <code>--{name.replace(/^(background|foreground|border|shadow|palette)/, '$1')}</code>
-          <span class="muted">{token.$value}</span>
+          <span class="muted">{token.$value}{token.$extensions?.dark ? ` · ${token.$extensions.dark}` : ''}</span>
         </div>
       {/each}
     </div>
@@ -261,6 +274,9 @@
     padding: var(--space-016) var(--space-032);
     background: var(--background-surface-default);
     border-bottom: 1px solid var(--border-neutral-subtle);
+  }
+  .top :global(.theme) {
+    margin-left: auto;
   }
   main {
     display: flex;

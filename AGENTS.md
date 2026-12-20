@@ -13,6 +13,10 @@ d'écran, pas de logique métier.
   dessiner un pictogramme à la main.
 - Pour changer un jeton, modifier `tokens/tokens.json`, puis lancer `npm run tokens`. Ne
   jamais éditer `tokens.css` à la main.
+- Deux thèmes, clair et sombre. Une nouvelle couleur sémantique porte sa valeur sombre dans
+  `$extensions.dark` (le test le vérifie) ; seules la palette et `on-color` restent identiques.
+  Sur une couleur franche (danger, avatar de couleur), le texte prend `--foreground-on-color-default`,
+  pas `inverse`, qui s'inverse avec le thème.
 - Les noms des jetons suivent les variables du Figma « Composants ». Un nouveau jeton
   existe d'abord dans le Figma.
 - Chaque composant commence par un commentaire d'usage : à quoi il sert, quand préférer un

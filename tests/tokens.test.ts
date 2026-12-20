@@ -18,7 +18,7 @@ function contrast(a: string, b: string) {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (hi! + 0.05) / (lo! + 0.05);
 }
-const c = tokens.color;
+const c = tokens.color as any;
 
 describe('jetons', () => {
   it('tokens.css est à jour avec tokens.json (lancer npm run tokens)', () => {
@@ -43,28 +43,53 @@ describe('jetons', () => {
     }
   });
 
-  it('les textes lisent à 4,5:1 au moins sur les fonds où ils apparaissent', () => {
-    const pairs: [string, string, string][] = [
-      ['texte / surface', c.foreground.neutral.default.$value, c.background.surface.default.$value],
-      ['texte / canevas', c.foreground.neutral.default.$value, c.background.surface.muted.$value],
-      ['secondaire / surface', c.foreground.neutral.muted.$value, c.background.surface.default.$value],
-      ['secondaire / subtle (champs Filled)', c.foreground.neutral.muted.$value, c.background.surface.subtle.$value],
-      ['secondaire / canevas (segmenté, chips)', c.foreground.neutral.muted.$value, c.background.surface.muted.$value],
-      ['secondaire / ligne sélectionnée', c.foreground.neutral.muted.$value, c.background.state.selected.$value],
-      ['danger : texte blanc', c.foreground.inverse.default.$value, c.background.danger.default.$value],
-      ['inverse / action', c.foreground.inverse.default.$value, c.background.action.default.$value],
-      ['erreur / fond erreur', c.foreground.status.error.$value, c.background.status.error.$value],
-      ['réussite / fond réussite', c.foreground.status.success.$value, c.background.status.success.$value],
-      ['avertissement / fond', c.foreground.status.warning.$value, c.background.status.warning.$value],
-    ];
-    for (const [name, fg, bg] of pairs) {
-      expect(contrast(fg, bg), name).toBeGreaterThanOrEqual(4.5);
+  type Token = { $value: string; $extensions?: { dark?: string } };
+  const modes = {
+    clair: (t: Token) => t.$value,
+    sombre: (t: Token) => t.$extensions?.dark ?? t.$value,
+  };
+
+  it('chaque couleur sémantique a sa valeur sombre (palette et on-color exceptées)', () => {
+    for (const [path, token] of flatten(tokens.color)) {
+      if (path[0] === 'palette' || path[1] === 'on-color') continue;
+      expect((token as Token).$extensions?.dark, path.join('.')).toMatch(/^#[0-9a-f]{6}([0-9a-f]{2})?$/);
     }
   });
 
-  it('le focus se distingue à 3:1 au moins du fond de page', () => {
-    for (const bg of [c.background.surface.default.$value, c.background.surface.muted.$value]) {
-      expect(contrast(c.border.state.focus.$value, bg)).toBeGreaterThanOrEqual(3);
-    }
-  });
+  for (const [mode, v] of Object.entries(modes)) {
+    it(`${mode} : les textes lisent à 4,5:1 au moins sur les fonds où ils apparaissent`, () => {
+      const pairs: [string, Token, Token][] = [
+        ['texte / surface', c.foreground.neutral.default, c.background.surface.default],
+        ['texte / canevas', c.foreground.neutral.default, c.background.surface.muted],
+        ['secondaire / surface', c.foreground.neutral.muted, c.background.surface.default],
+        ['secondaire / subtle (champs Filled)', c.foreground.neutral.muted, c.background.surface.subtle],
+        ['secondaire / canevas (segmenté, chips)', c.foreground.neutral.muted, c.background.surface.muted],
+        ['secondaire / ligne sélectionnée', c.foreground.neutral.muted, c.background.state.selected],
+        ['danger : texte blanc', c.foreground['on-color'].default, c.background.danger.default],
+        ['inverse / action', c.foreground.inverse.default, c.background.action.default],
+        ['inverse / inverse', c.foreground.inverse.default, c.background.surface.inverse],
+        ['erreur / fond erreur', c.foreground.status.error, c.background.status.error],
+        ['réussite / fond réussite', c.foreground.status.success, c.background.status.success],
+        ['avertissement / fond', c.foreground.status.warning, c.background.status.warning],
+        ['erreur / surface', c.foreground.status.error, c.background.surface.default],
+      ];
+      for (const [name, fg, bg] of pairs) {
+        expect(contrast(v(fg), v(bg)), name).toBeGreaterThanOrEqual(4.5);
+      }
+    });
+
+    it(`${mode} : le focus se distingue à 3:1 au moins du fond de page`, () => {
+      for (const bg of [c.background.surface.default, c.background.surface.muted]) {
+        expect(contrast(v(c.border.state.focus), v(bg))).toBeGreaterThanOrEqual(3);
+      }
+    });
+
+    it(`${mode} : la pastille d'un interrupteur se voit sur son rail`, () => {
+      // En clair, l'ombre détache la pastille blanche ; en sombre l'ombre ne se voit plus, le contraste doit suffire.
+      if (mode === 'sombre') {
+        expect(contrast(v(c.background.control.thumb), v(c.background.control.track))).toBeGreaterThanOrEqual(3);
+      }
+      expect(contrast(v(c.foreground.inverse.default), v(c.background.action.active))).toBeGreaterThanOrEqual(3);
+    });
+  }
 });
