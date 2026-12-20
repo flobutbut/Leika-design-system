@@ -75,14 +75,14 @@
       <TextField label="Salaire" value="58 k€" error="Sous le plancher de 64 k€." />
       <TextField label="Désactivé" value="—" disabled />
       <TextField variant="filled" label="Remote" value="Europe, préférence France" />
-      <TextField variant="filled" size="compact" label="Priorité" value="A" />
+      <TextField variant="filled" size="compact" labelPlacement="inline" label="Priorité" value="A" />
       <TextField size="compact" placeholder="Compact" />
       <TextField multiline placeholder="Notes de l'entretien" />
       <SearchField bind:value={recherche} placeholder="Rechercher une piste" />
       <SearchField variant="filled" size="compact" />
       <Select label="Étape" options={etapes} bind:value={etape} />
       <Select placeholder="Choisir une étape" options={etapes} value="" />
-      <Select variant="filled" size="compact" label="Étape" options={etapes} value="prete" />
+      <Select variant="filled" size="compact" labelPlacement="inline" label="Étape" options={etapes} value="prete" />
       <Select variant="ghost" options={etapes} value="echange" />
       <Select size="large" placeholder="Sélectionner des catégories" options={etapes} value="" error="Sélectionnez une catégorie." />
       <Select label="Désactivé" options={etapes} value="prete" disabled />

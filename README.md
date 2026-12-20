@@ -87,9 +87,9 @@ Les composants gardent leurs tailles quelle que soit l'échelle.
 | Composant | Figma | Rôle |
 | --- | --- | --- |
 | `Button` | Button-MD-SM, Button-LG | action ; 5 styles, 3 tailles, bascule |
-| `TextField` | Field | saisie ; libellé en ligne, Filled, multiligne, erreur |
+| `TextField` | Field | saisie ; libellé au-dessus (ou en ligne pour les inspecteurs), Filled, multiligne 4 lignes min., erreur |
 | `SearchField` | Search | filtrer une liste |
-| `Select` | Select, Field/Large select | choix unique natif ; Default, Filled, Ghost, Large |
+| `Select` | Select, Field/Large select | choix unique natif ; libellé au-dessus (ou en ligne) ; Default, Filled, Ghost, Large |
 | `Switch` | Action/Switch | réglage immédiat |
 | `Checkbox` | Action/Check | choix multiple ; état « déjà » via `indeterminate` |
 | `SegmentedControl` | Segmented control | changer de vue |
