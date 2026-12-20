@@ -16,3 +16,4 @@
 <Switch checked>Remote</Switch>
 <Feedback kind="error">Échec</Feedback>
 <Avatar name="Benjamin Brial" />
+<span data-test="logo"><Avatar name="Acme Corp" shape="square" src="/logo.png" /></span>

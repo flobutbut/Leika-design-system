@@ -220,6 +220,8 @@
       {#each ['neutral', 'blue', 'green', 'amber', 'red'] as const as color (color)}
         <Avatar name="David Legrand" {color} size="compact" />
       {/each}
+      <Avatar name="Svelte" shape="square" src="https://svelte.dev/favicon.png" />
+      <Avatar name="Logo absent" shape="square" src="https://exemple.invalid/logo.png" />
     </div>
   </section>
 

@@ -67,4 +67,19 @@ describe('composants', () => {
     expect(avatar.textContent).toBe('BB');
     expect(avatar.getAttribute('aria-label')).toBe('Benjamin Brial');
   });
+
+  it('Avatar : le logo remplace les initiales une fois chargé, elles reviennent s\'il échoue', () => {
+    const body = render();
+    const avatar = body.querySelector('[data-test="logo"] [role="img"]')!;
+    const img = avatar.querySelector('img')!;
+    expect(avatar.textContent).toBe('AC');
+    img.dispatchEvent(new Event('load'));
+    flushSync();
+    expect(avatar.textContent).toBe('');
+    expect(avatar.classList.contains('image')).toBe(true);
+    img.dispatchEvent(new Event('error'));
+    flushSync();
+    expect(avatar.textContent).toBe('AC');
+    expect(avatar.querySelector('img')).toBeNull();
+  });
 });
