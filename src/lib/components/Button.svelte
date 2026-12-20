@@ -140,7 +140,7 @@
   .danger {
     --button-bg: var(--background-danger-default);
     --button-border: var(--border-danger-default);
-    --button-fg: var(--foreground-inverse-default);
+    --button-fg: var(--foreground-on-color-default);
   }
   .danger:hover:not(:disabled) {
     --button-bg: var(--background-danger-hover);

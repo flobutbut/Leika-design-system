@@ -51,8 +51,8 @@
     background: var(--background-surface-default);
     color: var(--foreground-neutral-default);
     box-shadow:
-      0 1px 2px rgb(0 0 0 / 0.06),
-      0 8px 24px rgb(0 0 0 / 0.1);
+      0 1px 2px var(--shadow-neutral-subtle),
+      0 8px 24px var(--shadow-neutral-raised);
     font-size: var(--size-012);
     line-height: var(--line-height-016);
     animation: enter 180ms ease-out;
