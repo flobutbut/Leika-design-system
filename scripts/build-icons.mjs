@@ -61,6 +61,8 @@ export const ICONS = {
   clock: 'schedule-outline-rounded',
   bell: 'notifications-outline-rounded',
   star: 'star-outline-rounded',
+  // Métier : adéquation entre un poste et la personne (deux ensembles qui se recoupent).
+  fit: 'join-inner-rounded',
 };
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
