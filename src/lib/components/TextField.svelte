@@ -1,6 +1,6 @@
 <script lang="ts">
   /**
-   * Champ de saisie. Figma : « Field » (Default 34 px, Compact 24 px ; variantes Default et
+   * Champ de saisie. Figma : « Field » (Default 32 px, Compact 24 px ; variantes Default et
    * Filled ; mono ou multiligne) et « Search ».
    *
    * Usage :
