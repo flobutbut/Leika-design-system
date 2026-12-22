@@ -22,6 +22,8 @@ d'écran, pas de logique métier.
   d'action), `focus` ou `selected` ; ce qui
   doit rester à l'encre prend `--background-surface-inverse`. Une nouvelle famille s'ajoute aussi
   dans `src/lib/accents.ts`.
+- Une même taille a la même hauteur partout : 32 px par défaut et 24 px en compact pour `Button`,
+  `TextField` et `Select`, qui se posent côte à côte sur une ligne.
 - Les noms des jetons suivent les variables du Figma « Composants ». Un nouveau jeton
   existe d'abord dans le Figma.
 - Chaque composant commence par un commentaire d'usage : à quoi il sert, quand préférer un

@@ -4,8 +4,8 @@
 
 <script lang="ts">
   /**
-   * Liste déroulante native. Figma : « Select » (Default 36 px, Compact 24 px ; variantes
-   * Default, Filled, Ghost) et « Field/Large select » (size="large", 13 px, 38 px).
+   * Liste déroulante native. Figma : « Select » (36 px dans le Figma, ramené ici à 32 px pour
+   * s'aligner sur Button et TextField ; Compact 24 px ; variantes Default, Filled, Ghost) et « Field/Large select » (size="large", 13 px, 38 px).
    *
    * Usage :
    * - choix unique parmi une liste courte et stable (étape, priorité, type de piste) ;
@@ -99,7 +99,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-008);
-    height: 36px;
+    height: 32px;
     padding: 0 11px;
     border: 1px solid var(--border-neutral-default);
     border-radius: var(--radius-004);
