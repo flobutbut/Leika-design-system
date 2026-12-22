@@ -33,11 +33,98 @@ describe('composants', () => {
     expect(error.textContent).toBe('Sous le plancher.');
   });
 
-  it('Select : affiche les options et la valeur liée', () => {
-    const body = render();
-    const select = body.querySelector<HTMLSelectElement>('[data-test="select"] select')!;
-    expect(select.options).toHaveLength(3);
-    expect(select.value).toBe('b');
+  describe('Select', () => {
+    const setup = () => {
+      const root = render().querySelector<HTMLElement>('[data-test="select"]')!;
+      const list = root.querySelector<HTMLElement>('[role="listbox"]')!;
+      // jsdom ne connaît ni les popovers ni la mise en page.
+      Object.assign(list, { showPopover: () => {}, hidePopover: () => {} });
+      for (const option of list.children) option.scrollIntoView = () => {};
+      const field = root.querySelector<HTMLButtonElement>('[role="combobox"]')!;
+      const press = (key: string) => {
+        const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+        field.dispatchEvent(event);
+        flushSync();
+        return event;
+      };
+      return {
+        root, list, field, press,
+        select: root.querySelector('select')!,
+        active: () => document.getElementById(field.getAttribute('aria-activedescendant') ?? '')?.textContent,
+      };
+    };
+    const changes = (root: HTMLElement) => {
+      const seen: string[] = [];
+      root.addEventListener('change', (e) => seen.push((e.target as HTMLSelectElement).value));
+      return seen;
+    };
+
+    it('montre la valeur liée, nommée par son libellé, et la garde pour le formulaire', () => {
+      const { root, field, select } = setup();
+      expect(field.textContent).toBe('Bleu');
+      expect(document.getElementById(field.getAttribute('aria-labelledby')!)?.textContent).toBe('Couleur');
+      expect(new FormData(root.querySelector('form')!).get('couleur')).toBe('b');
+      expect(select.tabIndex).toBe(-1);
+    });
+
+    it('au clavier : ouvre sur le choix, saute l’option désactivée, choisit et prévient une fois', () => {
+      const { root, field, press, active } = setup();
+      const seen = changes(root);
+      press('ArrowDown');
+      expect(field.getAttribute('aria-expanded')).toBe('true');
+      expect(active()).toBe('Bleu');
+      press('ArrowDown');
+      expect(active()).toBe('Écru');
+      press('Enter');
+      expect(field.getAttribute('aria-expanded')).toBe('false');
+      expect(field.textContent).toBe('Écru');
+      expect(seen).toEqual(['e']);
+    });
+
+    it('Échap referme sans rien changer ni atteindre le dialogue autour', () => {
+      const { root, field, press } = setup();
+      const seen = changes(root);
+      let outside = 0;
+      const heard = (e: KeyboardEvent) => void (e.key === 'Escape' && outside++);
+      window.addEventListener('keydown', heard);
+      press('ArrowDown');
+      press('Home');
+      expect(press('Escape').defaultPrevented).toBe(true);
+      expect([field.textContent, seen, outside]).toEqual(['Bleu', [], 0]);
+      press('Escape');
+      expect(outside).toBe(1);
+      window.removeEventListener('keydown', heard);
+    });
+
+    it('les premières lettres mènent à l’option, sans tenir compte des accents', () => {
+      const { press, active } = setup();
+      press('e');
+      expect(active()).toBe('Écru');
+    });
+
+    it('à la souris : choisit l’option touchée, ignore celle qui est désactivée', () => {
+      const { root, field, list } = setup();
+      const seen = changes(root);
+      const [first, , off] = list.querySelectorAll<HTMLElement>('[role="option"]');
+      field.click();
+      flushSync();
+      off!.click();
+      first!.click();
+      flushSync();
+      expect(seen).toEqual(['a']);
+      expect(field.textContent).toBe('Ambre');
+    });
+
+    it('suit la remise à zéro du formulaire, comme une liste native', async () => {
+      const { root, field, press } = setup();
+      press('End');
+      press('Enter');
+      expect(field.textContent).toBe('Écru');
+      root.querySelector('form')!.reset();
+      await new Promise((done) => setTimeout(done));
+      flushSync();
+      expect(field.textContent).toBe('Ambre');
+    });
   });
 
   it('SegmentedControl : un seul segment coché, flèches pour changer', () => {

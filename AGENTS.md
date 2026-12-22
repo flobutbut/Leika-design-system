@@ -29,7 +29,8 @@ d'écran, pas de logique métier.
 - Chaque composant commence par un commentaire d'usage : à quoi il sert, quand préférer un
   autre composant, la correspondance Figma. Un nouveau composant suit ce modèle et apparaît
   dans `src/docs/Showcase.svelte`, dans `src/lib/index.ts` et dans le tableau du README.
-- Accessibilité : contrôles natifs dès que possible, libellé relié au champ, erreur reliée
+- Accessibilité : contrôles natifs dès que possible (`Select` fait exception : sa liste ouverte est
+  dessinée par Leika, le clavier et les annonces suivent le motif « combobox » de l'ARIA), libellé relié au champ, erreur reliée
   par `aria-describedby`, navigation au clavier dans les groupes (flèches), focus visible.
   Un texte secondaire prend `--foreground-neutral-muted`, jamais une opacité.
 - Deux échelles de texte : dense (`label`, `compact`, `caption`) pour les outils experts,
