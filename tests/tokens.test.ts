@@ -2,8 +2,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error module JS sans types
-import { flatten, render } from '../scripts/build-tokens.mjs';
+import { ACCENT_ROLES, flatten, render } from '../scripts/build-tokens.mjs';
 import tokens from '../tokens/tokens.json';
+import { ACCENTS } from '../src/lib/accents';
 
 const css = readFileSync(new URL('../src/lib/styles/tokens.css', import.meta.url), 'utf8');
 
@@ -56,7 +57,33 @@ describe('jetons', () => {
     }
   });
 
+  const families = Object.entries(tokens.accent).filter(([name]) => !name.startsWith('$')) as unknown as [string, Record<string, Token>][];
+
+  it('chaque famille de couleurs est exportée, et porte ses rôles en clair et en sombre', () => {
+    expect(ACCENTS.map((a) => a.id)).toEqual(['black', ...families.map(([name]) => name)]);
+    for (const [name, family] of families) {
+      for (const role of Object.keys(ACCENT_ROLES)) {
+        expect(family[role]?.$value, `${name} ${role}`).toMatch(/^#[0-9a-f]{6}$/);
+        expect(family[role]?.$extensions?.dark, `${name} ${role} sombre`).toMatch(/^#[0-9a-f]{6}$/);
+      }
+    }
+  });
+
   for (const [mode, v] of Object.entries(modes)) {
+    it.each(families)(`${mode} : la famille %s se lit partout où l'accent apparaît`, (_, family) => {
+      for (const role of ['default', 'hover', 'active']) {
+        expect(contrast(v(c.foreground.inverse.default), v(family[role]!)), `texte / ${role}`).toBeGreaterThanOrEqual(4.5);
+      }
+      for (const text of ['default', 'muted']) {
+        expect(contrast(v(c.foreground.neutral[text]), v(family.selected!)), `${text} / sélection`).toBeGreaterThanOrEqual(4.5);
+      }
+      for (const bg of ['default', 'muted']) {
+        for (const role of ['default', 'focus']) {
+          expect(contrast(v(family[role]!), v(c.background.surface[bg])), `${role} / ${bg}`).toBeGreaterThanOrEqual(3);
+        }
+      }
+    });
+
     it(`${mode} : les textes lisent à 4,5:1 au moins sur les fonds où ils apparaissent`, () => {
       const pairs: [string, Token, Token][] = [
         ['texte / surface', c.foreground.neutral.default, c.background.surface.default],

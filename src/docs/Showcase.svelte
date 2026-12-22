@@ -4,7 +4,7 @@
   import {
     Avatar, Button, Checkbox, Chip, Divider, Feedback, Icon, ListHeader, ListItem, Menu,
     MenuOption, SearchField, SegmentedControl, Select, Switch, Tabs, Tag, TextField, Toast, TreeRow,
-    Wordmark, ICONS, type IconName,
+    Wordmark, ACCENTS, ICONS, type IconName,
   } from '../lib';
   const iconNames = Object.keys(ICONS) as IconName[];
 
@@ -46,6 +46,13 @@
     else document.documentElement.dataset.theme = theme;
   });
 
+  // Famille de couleurs de la page : data-accent sur <html>.
+  const accents = ACCENTS.map((a) => ({ value: a.id, label: a.label }));
+  let accent = $state('black');
+  $effect(() => {
+    document.documentElement.dataset.accent = accent;
+  });
+
   type Leaf = { $value: unknown; $description?: string; $extensions?: { dark?: string } };
   function flatten(node: Record<string, unknown>, path: string[] = []): [string, Leaf][] {
     if ('$value' in node) return [[path.join('-'), node as Leaf]];
@@ -59,7 +66,8 @@
 <header class="top">
   <Wordmark />
   <span class="muted">Jetons et composants de base · v0.1</span>
-  <SegmentedControl class="theme" label="Thème" segments={themes} bind:value={theme} />
+  <SegmentedControl class="accent" label="Famille de couleurs" segments={accents} bind:value={accent} />
+  <SegmentedControl label="Thème" segments={themes} bind:value={theme} />
 </header>
 
 <main>
@@ -235,6 +243,23 @@
   </section>
 
   <section>
+    <h2>Familles de couleurs</h2>
+    <div class="families">
+      {#each ACCENTS as a (a.id)}
+        <div class="family" data-accent={a.id}>
+          <strong>{a.label}</strong>
+          <div class="row">
+            <Button variant="primary" size="compact">Enregistrer</Button>
+            <Button variant="secondary" size="compact">Annuler</Button>
+          </div>
+          <div class="row"><Switch size="small" checked>Activé</Switch><Checkbox checked>Fait</Checkbox></div>
+          <ListItem title="Atelier Fictif" subtitle="Ligne sélectionnée" active />
+        </div>
+      {/each}
+    </div>
+  </section>
+
+  <section>
     <h2>Couleurs</h2>
     <div class="swatches">
       {#each colors as [name, token] (name)}
@@ -277,7 +302,7 @@
     background: var(--background-surface-default);
     border-bottom: 1px solid var(--border-neutral-subtle);
   }
-  .top :global(.theme) {
+  .top :global(.accent) {
     margin-left: auto;
   }
   main {
@@ -335,6 +360,19 @@
   .panel {
     width: 280px;
     padding: var(--space-008);
+    border: 1px solid var(--border-neutral-subtle);
+    border-radius: var(--radius-006);
+  }
+  .families {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--space-012);
+  }
+  .family {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-012);
+    padding: var(--space-012);
     border: 1px solid var(--border-neutral-subtle);
     border-radius: var(--radius-006);
   }

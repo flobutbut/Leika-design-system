@@ -37,6 +37,16 @@ Par défaut, la page suit le réglage du système. Pour forcer un thème, poser
 `data-theme="light"` ou `data-theme="dark"` sur `<html>` ; sans l'attribut, retour au système.
 Les composants n'ont rien à faire : ils lisent les mêmes variables dans les deux thèmes.
 
+### Familles de couleurs
+
+L'accent est noir par défaut. Cinq autres familles existent : vert, bleu, orange, violet et rouge.
+Poser `data-accent="green"` (`blue`, `orange`, `violet`, `red`, `black`) sur `<html>`, ou sur un
+élément pour lui seul. `ACCENTS` en donne la liste, prête pour un sélecteur.
+
+Une famille ne change que l'accent : boutons, contours d'action, interrupteurs et cases, focus,
+sélection. Les gris, les états (erreur, réussite, avertissement) et les avatars restent les mêmes.
+Chaque famille a ses valeurs claires et sombres, tenues à 4,5:1 par les tests.
+
 ```svelte
 <script lang="ts">
   import { Button, Tag, TextField } from '@flobutbut/leika';
