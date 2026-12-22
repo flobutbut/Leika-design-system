@@ -64,8 +64,8 @@ describe('composants', () => {
   it('Avatar : initiales et nom accessible', () => {
     const body = render();
     const avatar = body.querySelector('[role="img"]')!;
-    expect(avatar.textContent).toBe('BB');
-    expect(avatar.getAttribute('aria-label')).toBe('Benjamin Brial');
+    expect(avatar.textContent).toBe('CE');
+    expect(avatar.getAttribute('aria-label')).toBe('Camille Exemple');
   });
 
   it('Avatar : le logo remplace les initiales une fois chargé, elles reviennent s\'il échoue', () => {
