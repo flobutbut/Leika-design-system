@@ -23,6 +23,16 @@ describe('composants', () => {
     expect(toggled.classList.contains('tertiary')).toBe(true);
   });
 
+  it('Button : le point est expliqué par le titre, sans changer le libellé', () => {
+    const body = render();
+    const indicated = body.querySelector<HTMLButtonElement>('[data-test="indicated"]')!;
+    expect(indicated.title).toBe('Tes critères ont changé.');
+    expect(indicated.textContent?.trim()).toBe('Relancer');
+    expect(indicated.querySelector('.indicator')?.getAttribute('aria-hidden')).toBe('true');
+    expect(body.querySelector('[data-test="toggled"] .indicator')).toBeNull();
+    expect(body.querySelector('[data-test="toggled"]')!.hasAttribute('title')).toBe(false);
+  });
+
   it('TextField : le libellé est relié au champ, l’erreur est annoncée', () => {
     const body = render();
     const input = body.querySelector<HTMLInputElement>('[data-test="field"] input')!;

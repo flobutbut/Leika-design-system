@@ -4,6 +4,7 @@
 </script>
 
 <Button variant="tertiary" pressed data-test="toggled">Kanban</Button>
+<Button indicator="Tes critères ont changé." data-test="indicated">Relancer</Button>
 <div data-test="field"><TextField label="Salaire" value="40 k€" error="Sous le plancher." /></div>
 <div data-test="select">
   <form>
