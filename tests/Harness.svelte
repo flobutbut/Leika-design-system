@@ -13,6 +13,7 @@
   bind:value={view}
   segments={[{ value: 'kanban', label: 'Kanban' }, { value: 'frise', label: 'Frise' }]}
 />
+<SegmentedControl variant="outline" label="Vue sur le canevas" value="a" segments={[{ value: 'a', label: 'A' }]} />
 <Switch checked>Remote</Switch>
 <Feedback kind="error">Échec</Feedback>
 <Avatar name="Camille Exemple" />
