@@ -12,6 +12,8 @@ export { default as SegmentedControl, type Segment } from './components/Segmente
 export { default as Chip } from './components/Chip.svelte';
 export { default as Tag } from './components/Tag.svelte';
 export { default as Feedback } from './components/Feedback.svelte';
+export { default as Toast } from './components/Toast.svelte';
+export { default as Toaster } from './components/Toaster.svelte';
 export { default as Tabs, type Tab } from './components/Tabs.svelte';
 export { default as ListHeader } from './components/ListHeader.svelte';
 export { default as Divider } from './components/Divider.svelte';

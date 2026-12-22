@@ -9,7 +9,8 @@
    *
    * Usage :
    * - choix unique parmi une liste courte et stable (étape, priorité, type de piste) ;
-   * - `label` en ligne, comme TextField, pour les inspecteurs ;
+   * - `label` au-dessus, comme TextField ; `labelPlacement="inline"` pour les inspecteurs ;
+   * - l'option choisie remplace le placeholder ;
    * - `variant="ghost"` quand le select vit dans une barre ou un en-tête et ne doit pas peser ;
    * - au-delà d'une quinzaine d'options, préférer un menu avec recherche.
    * La liste reste native : clavier, lecteurs d'écran et mobile sont gérés par le navigateur.
@@ -20,6 +21,7 @@
     value?: string;
     options: SelectOption[];
     label?: string;
+    labelPlacement?: 'top' | 'inline';
     placeholder?: string;
     variant?: 'default' | 'filled' | 'ghost';
     size?: 'default' | 'compact' | 'large';
@@ -35,6 +37,7 @@
     value = $bindable(''),
     options,
     label,
+    labelPlacement = 'top',
     placeholder,
     variant = 'default',
     size = 'default',
@@ -52,8 +55,9 @@
 </script>
 
 <div class={['leika-select', variant, size, className, { 'invalid': !!error, 'disabled': disabled }]}>
+  {#if label && labelPlacement === 'top'}<label class="top-label" for={selectId}>{label}</label>{/if}
   <label class="control" for={selectId}>
-    {#if label}<span class="inline-label">{label}</span>{/if}
+    {#if label && labelPlacement === 'inline'}<span class="inline-label">{label}</span>{/if}
     <select class={{ 'empty': value === '' }}
       id={selectId}
       {name}
@@ -77,7 +81,18 @@
   .leika-select {
     display: flex;
     flex-direction: column;
+    gap: var(--space-004);
     min-width: 0;
+  }
+  .top-label {
+    font-size: var(--size-012);
+    line-height: var(--line-height-016);
+    font-weight: var(--weight-semibold);
+    color: var(--foreground-neutral-default);
+  }
+  .large .top-label {
+    font-size: var(--size-013);
+    line-height: var(--line-height-018);
   }
   .control {
     position: relative;

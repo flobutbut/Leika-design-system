@@ -1,42 +1,48 @@
 /* Généré par scripts/build-tokens.mjs depuis tokens/tokens.json. Ne pas éditer. */
+/* Thème : clair ou sombre selon le système. data-theme="light" ou "dark" sur <html> force
+   l'un des deux. Chaque couleur porte ses deux valeurs (light-dark) ; color-scheme choisit. */
 :root {
-  --background-surface-default: #ffffff; /* Fond des panneaux, champs et menus. */
-  --background-surface-subtle: #f4f4f3; /* Fond des champs Filled, tags neutres. */
-  --background-surface-muted: #efefee; /* Canevas de l'application, chips Muted, rail du segmenté. */
-  --background-surface-inverse: #1f1f1e; /* Éléments pleins à l'encre (chip Strong). */
-  --background-action-default: #1f1f1e; /* Bouton primaire. */
-  --background-action-hover: #2e2e2d; /* Bouton primaire au survol. */
-  --background-action-active: #060605; /* Bouton enfoncé (Toggled), interrupteur activé. */
-  --background-state-hover: #00000014; /* Voile de survol, posé sur n'importe quel fond. */
-  --background-state-pressed: #00000029; /* Voile d'appui. */
-  --background-state-selected: #e5e5e3; /* Ligne ou option sélectionnée. */
-  --background-state-disabled: #f4f4f3; /* Fond d'un contrôle désactivé. */
-  --background-danger-default: #c94a4a; /* Bouton destructif. */
-  --background-danger-hover: #9a3030; /* Bouton destructif au survol. */
-  --background-status-error: #f8eaea; /* Fond d'un tag ou d'un message d'erreur. */
-  --background-status-success: #e8f1eb; /* Fond d'un tag ou d'un message de réussite. */
-  --background-status-warning: #f7f0e4; /* Fond d'un tag d'avertissement. */
-  --background-control-track: #e5e5e3; /* Rail d'un interrupteur éteint. */
-  --foreground-neutral-default: #1f1f1e; /* Texte courant. */
-  --foreground-neutral-muted: #666663; /* Texte secondaire, libellés en ligne, placeholders. Au moins 4,5:1 sur tous les fonds clairs, y compris selected (Figma : #737370, foncé pour le contraste). */
-  --foreground-neutral-disabled: #a3a3a0; /* Texte d'un contrôle désactivé (décoratif, pas de seuil de contraste). */
-  --foreground-inverse-default: #ffffff; /* Texte sur fond action ou inverse. */
-  --foreground-inverse-muted: #c7c7c4; /* Texte secondaire sur fond inverse. */
-  --foreground-status-error: #9a3030; /* Texte d'erreur. */
-  --foreground-status-success: #28643f; /* Texte de réussite. */
-  --foreground-status-warning: #855d1c; /* Texte d'avertissement. */
-  --border-neutral-default: #c7c7c4; /* Contour d'un champ ou d'un bouton tertiaire. */
-  --border-neutral-subtle: #e5e5e3; /* Séparateurs, contours discrets. */
-  --border-neutral-strong: #737370; /* Contour appuyé (chip Outline Strong). */
-  --border-action-default: #1f1f1e; /* Contour du bouton secondaire. */
-  --border-action-hover: #2e2e2d; /* Contour au survol. */
-  --border-action-active: #060605; /* Contour enfoncé. */
-  --border-state-focus: #737370; /* Contour de focus clavier. */
-  --border-state-disabled: #a3a3a0; /* Contour désactivé. */
-  --border-danger-default: #c94a4a; /* Contour du bouton destructif. */
-  --border-danger-hover: #9a3030; /* Contour d'un champ en erreur. */
-  --border-danger-focus: #762525; /* Focus du bouton destructif. */
-  --shadow-neutral-subtle: #0000000f; /* Ombre légère des éléments posés (menu, segment actif). */
+  color-scheme: light dark;
+  --background-surface-default: light-dark(#ffffff, #1c1c1b); /* Fond des panneaux, champs et menus. */
+  --background-surface-subtle: light-dark(#f4f4f3, #252524); /* Fond des champs Filled, tags neutres. */
+  --background-surface-muted: light-dark(#efefee, #141413); /* Canevas de l'application, chips Muted, rail du segmenté. */
+  --background-surface-inverse: light-dark(#1f1f1e, #ededeb); /* Éléments pleins à l'encre (chip Strong). */
+  --background-action-default: light-dark(#1f1f1e, #ededeb); /* Bouton primaire. */
+  --background-action-hover: light-dark(#2e2e2d, #d6d6d3); /* Bouton primaire au survol. */
+  --background-action-active: light-dark(#060605, #ffffff); /* Bouton enfoncé (Toggled), interrupteur activé. */
+  --background-state-hover: light-dark(#00000014, #ffffff14); /* Voile de survol, posé sur n'importe quel fond. */
+  --background-state-pressed: light-dark(#00000029, #ffffff29); /* Voile d'appui. */
+  --background-state-selected: light-dark(#e5e5e3, #30302e); /* Ligne ou option sélectionnée. */
+  --background-state-disabled: light-dark(#f4f4f3, #252524); /* Fond d'un contrôle désactivé. */
+  --background-danger-default: light-dark(#c94a4a, #c94a4a); /* Bouton destructif. */
+  --background-danger-hover: light-dark(#9a3030, #a83a3a); /* Bouton destructif au survol. */
+  --background-status-error: light-dark(#f8eaea, #3b1f1f); /* Fond d'un tag ou d'un message d'erreur. */
+  --background-status-success: light-dark(#e8f1eb, #1d3124); /* Fond d'un tag ou d'un message de réussite. */
+  --background-status-warning: light-dark(#f7f0e4, #362b19); /* Fond d'un tag d'avertissement. */
+  --background-control-track: light-dark(#e5e5e3, #3d3d3b); /* Rail d'un interrupteur éteint. */
+  --background-control-thumb: light-dark(#ffffff, #d6d6d3); /* Pastille d'un interrupteur éteint. Allumé, elle prend foreground/inverse/default. */
+  --foreground-neutral-default: light-dark(#1f1f1e, #e0e0dd); /* Texte courant. En sombre, un blanc cassé (≈13:1) : un blanc pur éblouit à la lecture. */
+  --foreground-neutral-muted: light-dark(#666663, #999996); /* Texte secondaire, libellés en ligne, placeholders. Au moins 4,5:1 sur tous les fonds, dans les deux thèmes, y compris selected (Figma : #737370, foncé pour le contraste). */
+  --foreground-neutral-disabled: light-dark(#a3a3a0, #5e5e5b); /* Texte d'un contrôle désactivé (décoratif, pas de seuil de contraste). */
+  --foreground-inverse-default: light-dark(#ffffff, #1f1f1e); /* Texte sur fond action ou inverse. */
+  --foreground-inverse-muted: light-dark(#c7c7c4, #666663); /* Texte secondaire sur fond inverse. */
+  --foreground-on-color-default: light-dark(#ffffff, #ffffff); /* Texte sur une couleur franche (danger, avatar de couleur), blanc dans les deux thèmes. */
+  --foreground-status-error: light-dark(#9a3030, #f0a3a3); /* Texte d'erreur. */
+  --foreground-status-success: light-dark(#28643f, #93cfa6); /* Texte de réussite. */
+  --foreground-status-warning: light-dark(#855d1c, #e3bb78); /* Texte d'avertissement. */
+  --border-neutral-default: light-dark(#c7c7c4, #4a4a48); /* Contour d'un champ ou d'un bouton tertiaire. */
+  --border-neutral-subtle: light-dark(#e5e5e3, #30302e); /* Séparateurs, contours discrets. */
+  --border-neutral-strong: light-dark(#737370, #8f8f8c); /* Contour appuyé (chip Outline Strong). */
+  --border-action-default: light-dark(#1f1f1e, #ededeb); /* Contour du bouton secondaire. */
+  --border-action-hover: light-dark(#2e2e2d, #d6d6d3); /* Contour au survol. */
+  --border-action-active: light-dark(#060605, #ffffff); /* Contour enfoncé. */
+  --border-state-focus: light-dark(#737370, #a3a3a0); /* Contour de focus clavier. */
+  --border-state-disabled: light-dark(#a3a3a0, #5e5e5b); /* Contour désactivé. */
+  --border-danger-default: light-dark(#c94a4a, #d65c5c); /* Contour du bouton destructif. */
+  --border-danger-hover: light-dark(#9a3030, #e57373); /* Contour d'un champ en erreur. */
+  --border-danger-focus: light-dark(#762525, #f0a3a3); /* Focus du bouton destructif. */
+  --shadow-neutral-subtle: light-dark(#0000000f, #0000004d); /* Ombre légère des éléments posés (menu, segment actif). */
+  --shadow-neutral-raised: light-dark(#0000001a, #00000080); /* Ombre portée des éléments qui flottent au-dessus de la page (toast). */
   --palette-blue-700: #1d4ed8; /* Avatar bleu. */
   --palette-green-700: #437654; /* Avatar vert. */
   --palette-amber-700: #94703a; /* Avatar ambre. */
@@ -46,10 +52,17 @@
   --size-010: 10px;
   --size-012: 12px;
   --size-013: 13px;
+  --size-014: 14px; /* Échelle confort. */
   --size-016: 16px;
+  --size-020: 20px; /* Échelle confort. */
+  --size-024: 24px; /* Échelle confort. */
   --line-height-012: 12px;
   --line-height-016: 16px;
   --line-height-018: 18px;
+  --line-height-020: 20px; /* Échelle confort. */
+  --line-height-024: 24px; /* Échelle confort. */
+  --line-height-028: 28px; /* Échelle confort. */
+  --line-height-032: 32px; /* Échelle confort. */
   --weight-regular: 400;
   --weight-semibold: 600;
   --space-000: 0px;
@@ -68,6 +81,12 @@
   --radius-full: 9999px; /* Avatars, interrupteurs. */
   --motion-ease-out: cubic-bezier(0.2, 0, 0, 1); /* Repris du mode avancé de pure-watch. */
   --motion-duration-fast: 160ms;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 /* 01 · Brand/Wordmark · 16-18 */
@@ -103,5 +122,54 @@
   font-family: var(--family-interface);
   font-size: var(--size-010);
   line-height: var(--line-height-012);
+  font-weight: var(--weight-regular);
+}
+/* Confort · Display · 24-32 — titre d'un écran d'accueil, une fois par écran. */
+.leika-text-comfort-display {
+  font-family: var(--family-interface);
+  font-size: var(--size-024);
+  line-height: var(--line-height-032);
+  font-weight: var(--weight-semibold);
+}
+/* Confort · Title · 20-28 — titre de page. */
+.leika-text-comfort-title {
+  font-family: var(--family-interface);
+  font-size: var(--size-020);
+  line-height: var(--line-height-028);
+  font-weight: var(--weight-semibold);
+}
+/* Confort · Heading · 16-24 — titre de bloc. */
+.leika-text-comfort-heading {
+  font-family: var(--family-interface);
+  font-size: var(--size-016);
+  line-height: var(--line-height-024);
+  font-weight: var(--weight-semibold);
+}
+/* Confort · Lead · 14-20 — la phrase à lire en premier (question, prochaine action). */
+.leika-text-comfort-lead {
+  font-family: var(--family-interface);
+  font-size: var(--size-014);
+  line-height: var(--line-height-020);
+  font-weight: var(--weight-regular);
+}
+/* Confort · Body · 13-20 — texte courant des produits grand public. */
+.leika-text-comfort-body {
+  font-family: var(--family-interface);
+  font-size: var(--size-013);
+  line-height: var(--line-height-020);
+  font-weight: var(--weight-regular);
+}
+/* Confort · Body strong · 13-20 — noms, libellés à repérer. */
+.leika-text-comfort-body-strong {
+  font-family: var(--family-interface);
+  font-size: var(--size-013);
+  line-height: var(--line-height-020);
+  font-weight: var(--weight-semibold);
+}
+/* Confort · Caption · 12-16 — dates, métadonnées, aides. */
+.leika-text-comfort-caption {
+  font-family: var(--family-interface);
+  font-size: var(--size-012);
+  line-height: var(--line-height-016);
   font-weight: var(--weight-regular);
 }

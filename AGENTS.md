@@ -9,10 +9,14 @@ d'écran, pas de logique métier.
   composant : utiliser les variables de `src/lib/styles/tokens.css`. Seules exceptions
   admises : les dimensions propres d'un contrôle (hauteur de 24, 32, 36 px, taille d'une
   pastille), qui viennent du Figma.
-- Icônes : Line Awesome (Icons8), extraites par `scripts/build-icons.mjs` ; ne jamais
+- Icônes : Material Symbols Rounded (Google), extraites par `scripts/build-icons.mjs` ; ne jamais
   dessiner un pictogramme à la main.
 - Pour changer un jeton, modifier `tokens/tokens.json`, puis lancer `npm run tokens`. Ne
   jamais éditer `tokens.css` à la main.
+- Deux thèmes, clair et sombre. Une nouvelle couleur sémantique porte sa valeur sombre dans
+  `$extensions.dark` (le test le vérifie) ; seules la palette et `on-color` restent identiques.
+  Sur une couleur franche (danger, avatar de couleur), le texte prend `--foreground-on-color-default`,
+  pas `inverse`, qui s'inverse avec le thème.
 - Les noms des jetons suivent les variables du Figma « Composants ». Un nouveau jeton
   existe d'abord dans le Figma.
 - Chaque composant commence par un commentaire d'usage : à quoi il sert, quand préférer un
@@ -21,6 +25,9 @@ d'écran, pas de logique métier.
 - Accessibilité : contrôles natifs dès que possible, libellé relié au champ, erreur reliée
   par `aria-describedby`, navigation au clavier dans les groupes (flèches), focus visible.
   Un texte secondaire prend `--foreground-neutral-muted`, jamais une opacité.
+- Deux échelles de texte : dense (`label`, `compact`, `caption`) pour les outils experts,
+  confort (`comfort-*`) pour les produits grand public. Un produit en choisit une ; aucune
+  taille de police en dur, toujours un style ou un jeton `--size-*`.
 - Svelte 5 en runes : `$props`, `$state`, `$derived`, `$bindable`, snippets. Classes
   conditionnelles par `class={[...]}`, pas `class:`.
 

@@ -70,7 +70,7 @@
     width: var(--thumb);
     height: var(--thumb);
     border-radius: 50%;
-    background: var(--background-surface-default);
+    background: var(--background-control-thumb);
     box-shadow: 0 1px 2px var(--shadow-neutral-subtle);
     transition: transform var(--motion-duration-fast) var(--motion-ease-out);
   }
@@ -78,6 +78,7 @@
     background: var(--background-action-active);
   }
   input:checked::after {
+    background: var(--foreground-inverse-default);
     transform: translateX(calc(var(--track-w) - var(--thumb) - 4px));
   }
   input:focus-visible {

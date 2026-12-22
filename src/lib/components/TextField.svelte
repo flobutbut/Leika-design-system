@@ -4,18 +4,21 @@
    * Filled ; mono ou multiligne) et « Search ».
    *
    * Usage :
-   * - `label` s'affiche dans le champ, à gauche, en gris : c'est le libellé des panneaux
-   *   d'inspecteur, où l'espace manque pour un libellé au-dessus ;
+   * - `label` s'affiche au-dessus du champ ; la valeur saisie remplace le placeholder.
+   *   `labelPlacement="inline"` le met dans le champ, à gauche, pour les panneaux
+   *   d'inspecteur denses où l'espace manque ;
    * - `variant="filled"` dans les panneaux denses (fond gris, sans contour hors focus) ;
    * - `error` remplace l'aide et passe le contour en rouge ; le message reste lisible
    *   par les lecteurs d'écran (aria-describedby) ;
-   * - `multiline` pour les notes ; `icon` pour une recherche (voir SearchField).
+   * - `multiline` pour les notes : 4 lignes au moins (2 en compact) ; `icon` pour une
+   *   recherche (voir SearchField).
    */
   import type { Snippet } from 'svelte';
 
   type Props = {
     value?: string;
     label?: string;
+    labelPlacement?: 'top' | 'inline';
     placeholder?: string;
     variant?: 'default' | 'filled';
     size?: 'default' | 'compact';
@@ -35,6 +38,7 @@
   let {
     value = $bindable(''),
     label,
+    labelPlacement = 'top',
     placeholder,
     variant = 'default',
     size = 'default',
@@ -54,19 +58,21 @@
   const uid = $props.id();
   const inputId = $derived(id ?? `leika-field-${uid}`);
   const errorId = $derived(`${inputId}-error`);
+  const minRows = $derived(size === 'compact' ? 2 : 4);
 </script>
 
 <div class={['leika-field', variant, size, className, { 'multiline': multiline, 'invalid': !!error, 'disabled': disabled }]}>
+  {#if label && labelPlacement === 'top'}<label class="top-label" for={inputId}>{label}</label>{/if}
   <label class="control" for={inputId}>
     {#if icon}<span class="icon">{@render icon()}</span>{/if}
-    {#if label}<span class="inline-label">{label}</span>{/if}
+    {#if label && labelPlacement === 'inline'}<span class="inline-label">{label}</span>{/if}
     {#if multiline}
       <textarea
         id={inputId}
         {name}
         {placeholder}
         {disabled}
-        rows={rows ?? (size === 'compact' ? 2 : 3)}
+        rows={Math.max(rows ?? minRows, minRows)}
         aria-invalid={error ? 'true' : undefined}
         aria-describedby={error ? errorId : undefined}
         bind:value
@@ -95,7 +101,14 @@
   .leika-field {
     display: flex;
     flex-direction: column;
+    gap: var(--space-004);
     min-width: 0;
+  }
+  .top-label {
+    font-size: var(--size-012);
+    line-height: var(--line-height-016);
+    font-weight: var(--weight-semibold);
+    color: var(--foreground-neutral-default);
   }
   .control {
     display: flex;
@@ -167,6 +180,10 @@
     font-size: inherit;
     line-height: inherit;
     resize: vertical;
+  }
+  /* Même hauteur pour tous les types : un champ date natif est sinon plus haut que les autres. */
+  input {
+    height: var(--line-height-016);
   }
   input::placeholder,
   textarea::placeholder {

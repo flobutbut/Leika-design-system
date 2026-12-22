@@ -3,7 +3,7 @@
   import tokens from '../../tokens/tokens.json';
   import {
     Avatar, Button, Checkbox, Chip, Divider, Feedback, Icon, ListHeader, ListItem, Menu,
-    MenuOption, SearchField, SegmentedControl, Select, Switch, Tabs, Tag, TextField, TreeRow,
+    MenuOption, SearchField, SegmentedControl, Select, Switch, Tabs, Tag, TextField, Toast, TreeRow,
     Wordmark, ICONS, type IconName,
   } from '../lib';
   const iconNames = Object.keys(ICONS) as IconName[];
@@ -22,11 +22,11 @@
   let vue = $state('kanban');
   let onglet = $state('journal');
   let fichiers = $state([
-    { value: 'cycloid', label: 'Cycloid' },
-    { value: 'clever', label: 'Clever Cloud' },
-    { value: 'didomi', label: 'Didomi' },
+    { value: 'atelier', label: 'Atelier Fictif' },
+    { value: 'nuage', label: 'Nuage Démo' },
+    { value: 'boussole', label: 'Boussole Data' },
   ]);
-  let fichier = $state('cycloid');
+  let fichier = $state('atelier');
   let etape = $state('contact');
   let recherche = $state('');
   let remote = $state(true);
@@ -34,7 +34,19 @@
   let coche = $state(true);
   let ouvert = $state(true);
 
-  type Leaf = { $value: unknown; $description?: string };
+  // Thème de la page : suit le système, ou forcé par data-theme sur <html>.
+  const themes = [
+    { value: 'system', label: 'Système' },
+    { value: 'light', label: 'Clair' },
+    { value: 'dark', label: 'Sombre' },
+  ];
+  let theme = $state('system');
+  $effect(() => {
+    if (theme === 'system') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.dataset.theme = theme;
+  });
+
+  type Leaf = { $value: unknown; $description?: string; $extensions?: { dark?: string } };
   function flatten(node: Record<string, unknown>, path: string[] = []): [string, Leaf][] {
     if ('$value' in node) return [[path.join('-'), node as Leaf]];
     return Object.entries(node)
@@ -47,6 +59,7 @@
 <header class="top">
   <Wordmark />
   <span class="muted">Jetons et composants de base · v0.1</span>
+  <SegmentedControl class="theme" label="Thème" segments={themes} bind:value={theme} />
 </header>
 
 <main>
@@ -70,19 +83,19 @@
   <section>
     <h2>Saisie</h2>
     <div class="grid">
-      <TextField label="Entreprise" value="Cycloid" />
+      <TextField label="Entreprise" value="Atelier Fictif" />
       <TextField placeholder="Intitulé du poste" />
-      <TextField label="Salaire" value="58 k€" error="Sous le plancher de 64 k€." />
+      <TextField label="Salaire" value="40 k€" error="Sous le plancher de 45 k€." />
       <TextField label="Désactivé" value="—" disabled />
       <TextField variant="filled" label="Remote" value="Europe, préférence France" />
-      <TextField variant="filled" size="compact" label="Priorité" value="A" />
+      <TextField variant="filled" size="compact" labelPlacement="inline" label="Priorité" value="A" />
       <TextField size="compact" placeholder="Compact" />
       <TextField multiline placeholder="Notes de l'entretien" />
       <SearchField bind:value={recherche} placeholder="Rechercher une piste" />
       <SearchField variant="filled" size="compact" />
       <Select label="Étape" options={etapes} bind:value={etape} />
       <Select placeholder="Choisir une étape" options={etapes} value="" />
-      <Select variant="filled" size="compact" label="Étape" options={etapes} value="prete" />
+      <Select variant="filled" size="compact" labelPlacement="inline" label="Étape" options={etapes} value="prete" />
       <Select variant="ghost" options={etapes} value="echange" />
       <Select size="large" placeholder="Sélectionner des catégories" options={etapes} value="" error="Sélectionnez une catégorie." />
       <Select label="Désactivé" options={etapes} value="prete" disabled />
@@ -120,7 +133,7 @@
     <h2>Statuts</h2>
     <div class="row">
       <Chip>DevOps</Chip>
-      <Chip variant="outline">Nantes</Chip>
+      <Chip variant="outline">Lyon</Chip>
       <Chip variant="outline-strong">CDI</Chip>
       <Chip variant="strong">Lead</Chip>
       <Chip variant="outline" onremove={() => {}}>Remote</Chip>
@@ -141,6 +154,13 @@
       </Feedback>
       <Feedback kind="loading">Vérification des offres en cours…</Feedback>
       <Feedback kind="success">12 offres vérifiées, 1 fermée depuis hier.</Feedback>
+    </div>
+    <div class="stack">
+      <Toast kind="loading" title="Portrait de Nuage Démo en cours">L'IA cherche sur le web, compte une à deux minutes.</Toast>
+      <Toast kind="success" title="Portrait de Nuage Démo prêt" onclose={() => {}}>
+        {#snippet action()}<Button variant="secondary" size="compact">Ouvrir la fiche</Button>{/snippet}
+      </Toast>
+      <Toast kind="error" title="La lecture de l'offre a échoué" onclose={() => {}}>Crédit API épuisé.</Toast>
     </div>
   </section>
 
@@ -173,17 +193,17 @@
         <Divider />
         <TreeRow expanded={ouvert} ontoggle={() => (ouvert = !ouvert)} detail="14">Pistes actives</TreeRow>
         {#if ouvert}
-          <TreeRow depth={1} selected detail="A+">Clever Cloud</TreeRow>
-          <TreeRow depth={1} detail="A">Cycloid</TreeRow>
-          <TreeRow depth={1} detail="A">Didomi</TreeRow>
+          <TreeRow depth={1} selected detail="A+">Nuage Démo</TreeRow>
+          <TreeRow depth={1} detail="A">Atelier Fictif</TreeRow>
+          <TreeRow depth={1} detail="A">Boussole Data</TreeRow>
         {/if}
         <TreeRow expanded={false} detail="5">Écartées</TreeRow>
       </div>
       <div class="panel">
-        <ListItem title="Cycloid" subtitle="Lead Product Designer · remote Europe" active>
+        <ListItem title="Atelier Fictif" subtitle="Lead Product Designer · remote Europe" active>
           {#snippet trailing()}<Tag variant="success">Chez eux</Tag>{/snippet}
         </ListItem>
-        <ListItem title="Didomi" subtitle="Senior Product Designer · 60–80 k€">
+        <ListItem title="Boussole Data" subtitle="Senior Product Designer · 50–60 k€">
           {#snippet trailing()}<Tag variant="warning">Relance due</Tag>{/snippet}
         </ListItem>
       </div>
@@ -195,16 +215,18 @@
     </div>
     <div class="row">
       {#each ['neutral', 'blue', 'green', 'amber', 'red'] as const as color (color)}
-        <Avatar name="Benjamin Brial" {color} />
+        <Avatar name="Camille Exemple" {color} />
       {/each}
       {#each ['neutral', 'blue', 'green', 'amber', 'red'] as const as color (color)}
-        <Avatar name="David Legrand" {color} size="compact" />
+        <Avatar name="Alex Modèle" {color} size="compact" />
       {/each}
+      <Avatar name="Svelte" shape="square" src="https://svelte.dev/favicon.png" />
+      <Avatar name="Logo absent" shape="square" src="https://exemple.invalid/logo.png" />
     </div>
   </section>
 
   <section>
-    <h2>Icônes · Line Awesome (Icons8)</h2>
+    <h2>Icônes · Material Symbols Rounded</h2>
     <div class="icons">
       {#each iconNames as name (name)}
         <div class="icon-cell"><Icon {name} size={24} /><span class="muted">{name}</span></div>
@@ -217,9 +239,9 @@
     <div class="swatches">
       {#each colors as [name, token] (name)}
         <div class="swatch">
-          <span class="chip" style:background={String(token.$value)}></span>
+          <span class="chip" style:background={`var(--${name})`}></span>
           <code>--{name.replace(/^(background|foreground|border|shadow|palette)/, '$1')}</code>
-          <span class="muted">{token.$value}</span>
+          <span class="muted">{token.$value}{token.$extensions?.dark ? ` · ${token.$extensions.dark}` : ''}</span>
         </div>
       {/each}
     </div>
@@ -233,6 +255,17 @@
     <p class="leika-text-label-strong">Interface / Label strong · Inter 12-16 semibold</p>
     <p class="leika-text-caption">Interface / Caption · Inter 10-12 — aides, erreurs, détails.</p>
   </section>
+
+  <section>
+    <h2>Typographie · échelle confort</h2>
+    <p class="leika-text-comfort-display">Display · 24-32</p>
+    <p class="leika-text-comfort-title">Title · 20-28</p>
+    <p class="leika-text-comfort-heading">Heading · 16-24</p>
+    <p class="leika-text-comfort-lead">Lead · 14-20 — la phrase à lire en premier.</p>
+    <p class="leika-text-comfort-body">Body · 13-20 — texte courant des produits grand public.</p>
+    <p class="leika-text-comfort-body-strong">Body strong · 13-20 — noms, libellés à repérer.</p>
+    <p class="leika-text-comfort-caption">Caption · 12-16 — dates, métadonnées, aides.</p>
+  </section>
 </main>
 
 <style>
@@ -243,6 +276,9 @@
     padding: var(--space-016) var(--space-032);
     background: var(--background-surface-default);
     border-bottom: 1px solid var(--border-neutral-subtle);
+  }
+  .top :global(.theme) {
+    margin-left: auto;
   }
   main {
     display: flex;
