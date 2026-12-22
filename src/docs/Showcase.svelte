@@ -81,6 +81,7 @@
         <Button variant="tertiary" {size} pressed>Kanban</Button>
         <Button variant="danger" {size} pressed>Écartée</Button>
         <Button {size} disabled>Désactivé</Button>
+        <Button variant="secondary" {size} indicator="Tes critères ont changé depuis la dernière recherche.">Relancer</Button>
         {#if size !== 'large'}
           <Button variant="ghost" {size} aria-label="Fermer">{#snippet icon()}<Icon name="close" />{/snippet}</Button>
         {/if}
