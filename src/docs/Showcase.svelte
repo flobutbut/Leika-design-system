@@ -135,6 +135,19 @@
         ]}
       />
     </div>
+    <div class="row spaced">
+      <SegmentedControl
+        variant="outline"
+        label="Vue, sur le canevas"
+        bind:value={vue}
+        segments={[
+          { value: 'decisions', label: 'Décisions' },
+          { value: 'kanban', label: 'Kanban' },
+          { value: 'frise', label: 'Frise' },
+          { value: 'liste', label: 'Liste' },
+        ]}
+      />
+    </div>
   </section>
 
   <section>

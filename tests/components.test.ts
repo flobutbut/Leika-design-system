@@ -50,6 +50,12 @@ describe('composants', () => {
     expect(checked()).toEqual(['Frise']);
   });
 
+  it('SegmentedControl : rail plein par défaut, contour sur demande', () => {
+    const [filled, outline] = render().querySelectorAll('[role="radiogroup"]');
+    expect(filled!.classList.contains('outline')).toBe(false);
+    expect(outline!.classList.contains('outline')).toBe(true);
+  });
+
   it('Switch : rôle switch et état lié', () => {
     const body = render();
     const input = body.querySelector<HTMLInputElement>('[role="switch"]')!;

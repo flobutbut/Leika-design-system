@@ -43,6 +43,8 @@ d'écran, pas de logique métier.
 - Un état qui a un sens (étape, verdict, relance due) : `Tag`. Une description neutre :
   `Chip`.
 - Basculer entre des vues : `SegmentedControl`. Sections d'une fiche : `Tabs`.
+  Posé sur le canevas (`--background-surface-muted`), il prend `variant="outline"` : son rail plein
+  a la même couleur que ce fond et disparaîtrait.
 - Un réglage immédiat : `Switch`. Un choix validé ensuite : `Checkbox`.
 - Moins d'une quinzaine d'options stables : `Select`. Au-delà : `Menu` avec recherche.
 - Le résultat d'une action ou d'une synchronisation : `Feedback`.
