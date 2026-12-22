@@ -8,16 +8,20 @@
    * (28 px, Off / On). Rendu de l'état On à vérifier contre le Figma.
    * Usage : basculer entre des vues d'une même donnée (Kanban, Frise, Liste). Deux à cinq
    * segments, libellés courts. Se comporte comme un groupe radio au clavier.
+   * Variante : `filled` (par défaut) sur une surface (tuile, menu, fenêtre) ; `outline` sur le
+   * canevas, qui a la même couleur que le rail plein : le contour redessine alors le contrôle.
+   * `outline` n'existe pas encore dans le Figma.
    */
   type Props = {
     value?: string;
     segments: Segment[];
     label: string;
+    variant?: 'filled' | 'outline';
     class?: string;
     onchange?: (value: string) => void;
   };
 
-  let { value = $bindable(''), segments, label, class: className = '', onchange }: Props = $props();
+  let { value = $bindable(''), segments, label, variant = 'filled', class: className = '', onchange }: Props = $props();
 
   function select(next: string) {
     value = next;
@@ -38,7 +42,7 @@
   }
 </script>
 
-<div class="leika-segmented {className}" role="radiogroup" aria-label={label} tabindex="-1" {onkeydown}>
+<div class={['leika-segmented', variant, className]} role="radiogroup" aria-label={label} tabindex="-1" {onkeydown}>
   {#each segments as segment (segment.value)}
     <button class={{ 'on': segment.value === value, 'icon-only': segment.iconOnly && !!segment.icon }}
       type="button"
@@ -65,6 +69,12 @@
     border-radius: var(--radius-006);
     background: var(--background-surface-muted);
   }
+  /* Même habillage qu'un champ posé à côté : fond de surface et contour. */
+  .outline {
+    padding: calc(var(--space-004) - 1px);
+    border: 1px solid var(--border-neutral-default);
+    background: var(--background-surface-default);
+  }
   button {
     display: inline-flex;
     align-items: center;
@@ -90,6 +100,10 @@
     background: var(--background-surface-default);
     color: var(--foreground-neutral-default);
     box-shadow: 0 1px 2px var(--shadow-neutral-subtle);
+  }
+  .outline button.on {
+    background: var(--background-state-selected);
+    box-shadow: none;
   }
   button:focus-visible {
     outline: none;
