@@ -42,7 +42,7 @@ Les composants n'ont rien à faire : ils lisent les mêmes variables dans les de
   import { Button, Tag, TextField } from '@flobutbut/leika';
 </script>
 
-<TextField label="Entreprise" value="Cycloid" />
+<TextField label="Entreprise" value="Atelier Fictif" />
 <Tag variant="success">Chez eux</Tag>
 <Button>Enregistrer</Button>
 ```

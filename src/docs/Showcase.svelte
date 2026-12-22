@@ -22,11 +22,11 @@
   let vue = $state('kanban');
   let onglet = $state('journal');
   let fichiers = $state([
-    { value: 'cycloid', label: 'Cycloid' },
-    { value: 'clever', label: 'Clever Cloud' },
-    { value: 'didomi', label: 'Didomi' },
+    { value: 'atelier', label: 'Atelier Fictif' },
+    { value: 'nuage', label: 'Nuage Démo' },
+    { value: 'boussole', label: 'Boussole Data' },
   ]);
-  let fichier = $state('cycloid');
+  let fichier = $state('atelier');
   let etape = $state('contact');
   let recherche = $state('');
   let remote = $state(true);
@@ -83,9 +83,9 @@
   <section>
     <h2>Saisie</h2>
     <div class="grid">
-      <TextField label="Entreprise" value="Cycloid" />
+      <TextField label="Entreprise" value="Atelier Fictif" />
       <TextField placeholder="Intitulé du poste" />
-      <TextField label="Salaire" value="58 k€" error="Sous le plancher de 64 k€." />
+      <TextField label="Salaire" value="40 k€" error="Sous le plancher de 45 k€." />
       <TextField label="Désactivé" value="—" disabled />
       <TextField variant="filled" label="Remote" value="Europe, préférence France" />
       <TextField variant="filled" size="compact" labelPlacement="inline" label="Priorité" value="A" />
@@ -133,7 +133,7 @@
     <h2>Statuts</h2>
     <div class="row">
       <Chip>DevOps</Chip>
-      <Chip variant="outline">Nantes</Chip>
+      <Chip variant="outline">Lyon</Chip>
       <Chip variant="outline-strong">CDI</Chip>
       <Chip variant="strong">Lead</Chip>
       <Chip variant="outline" onremove={() => {}}>Remote</Chip>
@@ -156,8 +156,8 @@
       <Feedback kind="success">12 offres vérifiées, 1 fermée depuis hier.</Feedback>
     </div>
     <div class="stack">
-      <Toast kind="loading" title="Portrait de Qovery en cours">L'IA cherche sur le web, compte une à deux minutes.</Toast>
-      <Toast kind="success" title="Portrait de Qovery prêt" onclose={() => {}}>
+      <Toast kind="loading" title="Portrait de Nuage Démo en cours">L'IA cherche sur le web, compte une à deux minutes.</Toast>
+      <Toast kind="success" title="Portrait de Nuage Démo prêt" onclose={() => {}}>
         {#snippet action()}<Button variant="secondary" size="compact">Ouvrir la fiche</Button>{/snippet}
       </Toast>
       <Toast kind="error" title="La lecture de l'offre a échoué" onclose={() => {}}>Crédit API épuisé.</Toast>
@@ -193,17 +193,17 @@
         <Divider />
         <TreeRow expanded={ouvert} ontoggle={() => (ouvert = !ouvert)} detail="14">Pistes actives</TreeRow>
         {#if ouvert}
-          <TreeRow depth={1} selected detail="A+">Clever Cloud</TreeRow>
-          <TreeRow depth={1} detail="A">Cycloid</TreeRow>
-          <TreeRow depth={1} detail="A">Didomi</TreeRow>
+          <TreeRow depth={1} selected detail="A+">Nuage Démo</TreeRow>
+          <TreeRow depth={1} detail="A">Atelier Fictif</TreeRow>
+          <TreeRow depth={1} detail="A">Boussole Data</TreeRow>
         {/if}
         <TreeRow expanded={false} detail="5">Écartées</TreeRow>
       </div>
       <div class="panel">
-        <ListItem title="Cycloid" subtitle="Lead Product Designer · remote Europe" active>
+        <ListItem title="Atelier Fictif" subtitle="Lead Product Designer · remote Europe" active>
           {#snippet trailing()}<Tag variant="success">Chez eux</Tag>{/snippet}
         </ListItem>
-        <ListItem title="Didomi" subtitle="Senior Product Designer · 60–80 k€">
+        <ListItem title="Boussole Data" subtitle="Senior Product Designer · 50–60 k€">
           {#snippet trailing()}<Tag variant="warning">Relance due</Tag>{/snippet}
         </ListItem>
       </div>
@@ -215,10 +215,10 @@
     </div>
     <div class="row">
       {#each ['neutral', 'blue', 'green', 'amber', 'red'] as const as color (color)}
-        <Avatar name="Benjamin Brial" {color} />
+        <Avatar name="Camille Exemple" {color} />
       {/each}
       {#each ['neutral', 'blue', 'green', 'amber', 'red'] as const as color (color)}
-        <Avatar name="David Legrand" {color} size="compact" />
+        <Avatar name="Alex Modèle" {color} size="compact" />
       {/each}
       <Avatar name="Svelte" shape="square" src="https://svelte.dev/favicon.png" />
       <Avatar name="Logo absent" shape="square" src="https://exemple.invalid/logo.png" />

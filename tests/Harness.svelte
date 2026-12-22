@@ -4,7 +4,7 @@
 </script>
 
 <Button variant="tertiary" pressed data-test="toggled">Kanban</Button>
-<div data-test="field"><TextField label="Salaire" value="58 k€" error="Sous le plancher." /></div>
+<div data-test="field"><TextField label="Salaire" value="40 k€" error="Sous le plancher." /></div>
 <div data-test="select">
   <Select value="b" options={[{ value: 'a', label: 'A' }, { value: 'b', label: 'B' }, { value: 'c', label: 'C' }]} />
 </div>
@@ -15,5 +15,5 @@
 />
 <Switch checked>Remote</Switch>
 <Feedback kind="error">Échec</Feedback>
-<Avatar name="Benjamin Brial" />
+<Avatar name="Camille Exemple" />
 <span data-test="logo"><Avatar name="Acme Corp" shape="square" src="/logo.png" /></span>
