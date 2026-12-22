@@ -43,7 +43,7 @@ L'accent est noir par défaut. Cinq autres familles existent : vert, bleu, orang
 Poser `data-accent="green"` (`blue`, `orange`, `violet`, `red`, `black`) sur `<html>`, ou sur un
 élément pour lui seul. `ACCENTS` en donne la liste, prête pour un sélecteur.
 
-Une famille ne change que l'accent : boutons, contours d'action, interrupteurs et cases, focus,
+Une famille ne change que l'accent : boutons, contours et texte des boutons secondaires, interrupteurs et cases, focus,
 sélection. Les gris, les états (erreur, réussite, avertissement) et les avatars restent les mêmes.
 Chaque famille a ses valeurs claires et sombres, tenues à 4,5:1 par les tests.
 

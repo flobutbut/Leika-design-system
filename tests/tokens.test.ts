@@ -19,6 +19,12 @@ function contrast(a: string, b: string) {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (hi! + 0.05) / (lo! + 0.05);
 }
+/** Un voile #rrggbbaa posé sur un fond opaque. */
+function over(veil: string, bg: string) {
+  const at = (hex: string, i: number) => parseInt(hex.slice(i, i + 2), 16);
+  const a = at(veil, 7) / 255;
+  return '#' + [1, 3, 5].map((i) => Math.round(at(veil, i) * a + at(bg, i) * (1 - a)).toString(16).padStart(2, '0')).join('');
+}
 const c = tokens.color as any;
 
 describe('jetons', () => {
@@ -73,6 +79,12 @@ describe('jetons', () => {
     it.each(families)(`${mode} : la famille %s se lit partout où l'accent apparaît`, (_, family) => {
       for (const role of ['default', 'hover', 'active']) {
         expect(contrast(v(c.foreground.inverse.default), v(family[role]!)), `texte / ${role}`).toBeGreaterThanOrEqual(4.5);
+      }
+      // Bouton secondaire : le texte prend l'accent, posé sur la surface ou le canevas, puis sous le voile de survol.
+      for (const bg of ['default', 'muted']) {
+        const page = v(c.background.surface[bg]);
+        expect(contrast(v(family.default!), page), `secondaire / ${bg}`).toBeGreaterThanOrEqual(4.5);
+        expect(contrast(v(family.active!), over(v(c.background.state.hover), page)), `secondaire survolé / ${bg}`).toBeGreaterThanOrEqual(4.5);
       }
       for (const text of ['default', 'muted']) {
         expect(contrast(v(c.foreground.neutral[text]), v(family.selected!)), `${text} / sélection`).toBeGreaterThanOrEqual(4.5);

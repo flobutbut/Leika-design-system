@@ -120,10 +120,12 @@
   }
   .secondary {
     --button-border: var(--border-action-default);
+    --button-fg: var(--foreground-action-default);
   }
   .secondary:hover:not(:disabled) {
     --button-bg: var(--background-state-hover);
     --button-border: var(--border-action-hover);
+    --button-fg: var(--foreground-action-hover);
   }
   .tertiary {
     --button-border: var(--border-neutral-default);
