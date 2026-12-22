@@ -73,8 +73,9 @@
   .square {
     border-radius: var(--radius-004);
   }
+  /* À l'encre, pas à l'accent : un avatar neutre le reste quelle que soit la famille de couleurs. */
   .neutral {
-    background: var(--background-action-default);
+    background: var(--background-surface-inverse);
   }
   .blue,
   .green,

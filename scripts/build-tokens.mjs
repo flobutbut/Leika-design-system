@@ -4,6 +4,14 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+/** Ce qu'une famille de couleurs remplace : chaque rôle de l'accent, et les couleurs sémantiques qui le portent. */
+export const ACCENT_ROLES = {
+  default: ['background.action.default', 'border.action.default'],
+  hover: ['background.action.hover', 'border.action.hover'],
+  active: ['background.action.active', 'border.action.active'],
+  focus: ['border.state.focus'],
+  selected: ['background.state.selected'],
+};
 
 export function flatten(node, path = []) {
   if (node && typeof node === 'object' && '$value' in node) return [[path, node]];
@@ -19,18 +27,32 @@ export function cssName(path) {
   return '--' + parts.join('-');
 }
 
+const themed = ({ $value, $extensions }) => ($extensions?.dark ? `light-dark(${$value}, ${$extensions.dark})` : $value);
+
+/** Un bloc par famille. Le noir reprend les valeurs de base : posé sur un élément, il l'isole de la famille de la page. */
+function accentBlocks(tokens) {
+  const base = (name) => name.split('.').reduce((node, key) => node[key], tokens.color);
+  const families = Object.entries(tokens.accent).filter(([name]) => !name.startsWith('$'));
+  return [['black', null], ...families].flatMap(([name, family]) => [
+    `[data-accent='${name}'] {`,
+    ...Object.entries(ACCENT_ROLES).flatMap(([role, names]) =>
+      names.map((n) => `  ${cssName(['color', ...n.split('.')])}: ${themed(family ? family[role] : base(n))};`),
+    ),
+    '}',
+  ]);
+}
+
 export function render(tokens) {
   const lines = [];
   const textStyles = [];
   for (const [path, token] of flatten(tokens)) {
+    if (path[0] === 'accent') continue;
     if (path[0] === 'text') {
       textStyles.push([path[1], token]);
       continue;
     }
     const comment = token.$description ? ` /* ${token.$description} */` : '';
-    const dark = token.$extensions?.dark;
-    const value = dark ? `light-dark(${token.$value}, ${dark})` : token.$value;
-    lines.push(`  ${cssName(path)}: ${value};${comment}`);
+    lines.push(`  ${cssName(path)}: ${themed(token)};${comment}`);
   }
   const classes = textStyles.map(([name, { $value: v, $description }]) =>
     [
@@ -57,6 +79,9 @@ export function render(tokens) {
     ":root[data-theme='dark'] {",
     '  color-scheme: dark;',
     '}',
+    '',
+    '/* Famille de couleurs : data-accent sur <html>, ou sur un élément pour lui seul. Noir par défaut. */',
+    ...accentBlocks(tokens),
     '',
     ...classes,
     '',

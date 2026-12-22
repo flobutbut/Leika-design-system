@@ -17,6 +17,10 @@ d'écran, pas de logique métier.
   `$extensions.dark` (le test le vérifie) ; seules la palette et `on-color` restent identiques.
   Sur une couleur franche (danger, avatar de couleur), le texte prend `--foreground-on-color-default`,
   pas `inverse`, qui s'inverse avec le thème.
+- Familles de couleurs : `accent` dans `tokens.json`, posées par `data-accent`. Ce qui porte
+  l'identité (action, focus, sélection) prend les variables `action`, `focus` ou `selected` ; ce qui
+  doit rester à l'encre prend `--background-surface-inverse`. Une nouvelle famille s'ajoute aussi
+  dans `src/lib/accents.ts`.
 - Les noms des jetons suivent les variables du Figma « Composants ». Un nouveau jeton
   existe d'abord dans le Figma.
 - Chaque composant commence par un commentaire d'usage : à quoi il sert, quand préférer un
