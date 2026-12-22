@@ -6,9 +6,9 @@ import { fileURLToPath } from 'node:url';
 
 /** Ce qu'une famille de couleurs remplace : chaque rôle de l'accent, et les couleurs sémantiques qui le portent. */
 export const ACCENT_ROLES = {
-  default: ['background.action.default', 'border.action.default'],
+  default: ['background.action.default', 'border.action.default', 'foreground.action.default'],
   hover: ['background.action.hover', 'border.action.hover'],
-  active: ['background.action.active', 'border.action.active'],
+  active: ['background.action.active', 'border.action.active', 'foreground.action.hover'],
   focus: ['border.state.focus'],
   selected: ['background.state.selected'],
 };
