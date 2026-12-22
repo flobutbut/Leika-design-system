@@ -106,7 +106,7 @@ Les composants gardent leurs tailles quelle que soit l'échelle.
 | `Button` | Button-MD-SM, Button-LG | action ; 5 styles, 3 tailles, bascule |
 | `TextField` | Field | saisie ; libellé au-dessus (ou en ligne pour les inspecteurs), Filled, multiligne 4 lignes min., erreur |
 | `SearchField` | Search | filtrer une liste |
-| `Select` | Select, Field/Large select | choix unique natif ; libellé au-dessus (ou en ligne) ; Default, Filled, Ghost, Large |
+| `Select` | Select, Field/Large select | choix unique, liste ouverte dans le style du menu ; libellé au-dessus (ou en ligne) ; Default, Filled, Ghost, Large |
 | `Switch` | Action/Switch | réglage immédiat |
 | `Checkbox` | Action/Check | choix multiple ; état « déjà » via `indeterminate` |
 | `SegmentedControl` | Segmented control | changer de vue ; `variant="outline"` quand il est posé sur le canevas ; `iconOnly` sur un segment pour une icône seule (le libellé devient l’infobulle) |
