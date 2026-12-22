@@ -6,7 +6,14 @@
 <Button variant="tertiary" pressed data-test="toggled">Kanban</Button>
 <div data-test="field"><TextField label="Salaire" value="40 k€" error="Sous le plancher." /></div>
 <div data-test="select">
-  <Select value="b" options={[{ value: 'a', label: 'A' }, { value: 'b', label: 'B' }, { value: 'c', label: 'C' }]} />
+  <form>
+    <Select
+      label="Couleur"
+      name="couleur"
+      value="b"
+      options={[{ value: 'a', label: 'Ambre' }, { value: 'b', label: 'Bleu' }, { value: 'c', label: 'Cyan', disabled: true }, { value: 'e', label: 'Écru' }]}
+    />
+  </form>
 </div>
 <SegmentedControl
   label="Vue"
