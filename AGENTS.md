@@ -47,6 +47,8 @@ d'écran, pas de logique métier.
   Posé sur le canevas (`--background-surface-muted`), il prend `variant="outline"` : son rail plein
   a la même couleur que ce fond et disparaîtrait.
 - Un réglage immédiat : `Switch`. Un choix validé ensuite : `Checkbox`.
+- Remplir un formulaire : `TextField`. Corriger un texte déjà écrit, là où il se lit : `InlineField`,
+  ou `InlineList` pour une liste. Jamais de champ encadré dans une tuile pour corriger son texte.
 - Moins d'une quinzaine d'options stables : `Select`. Au-delà : `Menu` avec recherche.
 - Le résultat d'une action ou d'une synchronisation : `Feedback`.
 

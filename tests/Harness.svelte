@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { Avatar, Button, Feedback, SegmentedControl, Select, Switch, TextField } from '../src/lib';
+  import { Avatar, Button, Feedback, InlineField, InlineList, SegmentedControl, Select, Switch, TextField } from '../src/lib';
   let view = $state('kanban');
+  let note = $state('En clair');
 </script>
 
 <Button variant="tertiary" pressed data-test="toggled">Kanban</Button>
@@ -26,3 +27,5 @@
 <Feedback kind="error">Échec</Feedback>
 <Avatar name="Camille Exemple" />
 <span data-test="logo"><Avatar name="Acme Corp" shape="square" src="/logo.png" /></span>
+<div data-test="inline"><InlineField label="Note" bind:value={note} />{#snippet rich()}<b>En</b> forme{/snippet}<InlineField label="Mise en forme" value="En forme" display={rich} /></div>
+<form data-test="inline-list"><InlineList label="Sujet" name="sujets" items={['Un', 'Deux']} placeholder="Ajouter" max={4} /></form>
