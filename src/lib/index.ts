@@ -4,6 +4,8 @@
 //   import '@flobutbut/leika/base.css';
 export { default as Button } from './components/Button.svelte';
 export { default as TextField } from './components/TextField.svelte';
+export { default as InlineField } from './components/InlineField.svelte';
+export { default as InlineList } from './components/InlineList.svelte';
 export { default as SearchField } from './components/SearchField.svelte';
 export { default as Select, type SelectOption } from './components/Select.svelte';
 export { default as Switch } from './components/Switch.svelte';

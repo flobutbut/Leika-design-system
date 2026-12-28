@@ -8,6 +8,8 @@
    * - tertiary : actions courantes d'une barre d'outils ;
    * - ghost : actions discrètes dans une liste ou un panneau ;
    * - danger : suppression ou abandon, toujours avec un libellé explicite.
+   * `indicator` pose un point après le libellé quand l'action mérite d'être relancée : son texte dit
+   * pourquoi, au survol et aux lecteurs d'écran (pas de Figma).
    * `pressed` rend un bouton bascule (aria-pressed). Sans libellé, `aria-label` est obligatoire.
    */
   import type { Snippet } from 'svelte';
@@ -17,6 +19,8 @@
     variant?: 'primary' | 'secondary' | 'tertiary' | 'ghost' | 'danger';
     size?: 'compact' | 'default' | 'large';
     pressed?: boolean;
+    /** Pourquoi le point est là. Vide ou absent : pas de point. */
+    indicator?: string;
     icon?: Snippet;
     children?: Snippet;
   };
@@ -25,6 +29,8 @@
     variant = 'primary',
     size = 'default',
     pressed,
+    indicator,
+    title,
     icon,
     children,
     type = 'button',
@@ -38,9 +44,11 @@
   {type}
   class={['leika-button', variant, size, className, { 'icon-only': !children }]}
   aria-pressed={pressed}
+  title={indicator || title}
 >
   {#if icon}<span class="icon">{@render icon()}</span>{/if}
   {#if children}<span class="label">{@render children()}</span>{/if}
+  {#if indicator}<span class="indicator" aria-hidden="true"></span>{/if}
 </button>
 
 <style>
@@ -100,6 +108,19 @@
   }
   .icon {
     display: inline-flex;
+  }
+  /* Le point suit la couleur du texte : lisible sur chaque style et dans chaque famille. Sa marge
+     répond à celle du libellé. */
+  .indicator {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-right: var(--space-004);
+    border-radius: var(--radius-full);
+    background: currentColor;
+  }
+  .default .indicator {
+    margin-right: var(--space-008);
   }
   .icon-only.default {
     width: 32px;

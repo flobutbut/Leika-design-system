@@ -2,7 +2,7 @@
   /** Page de démonstration : chaque composant dans ses états, et les jetons. */
   import tokens from '../../tokens/tokens.json';
   import {
-    Avatar, Button, Checkbox, Chip, Divider, Feedback, Icon, ListHeader, ListItem, Menu,
+    Avatar, Button, Checkbox, Chip, Divider, Feedback, Icon, InlineField, InlineList, ListHeader, ListItem, Menu,
     MenuOption, SearchField, SegmentedControl, Select, Switch, Tabs, Tag, TextField, Toast, TreeRow,
     Wordmark, ACCENTS, ICONS, type IconName,
   } from '../lib';
@@ -81,6 +81,7 @@
         <Button variant="tertiary" {size} pressed>Kanban</Button>
         <Button variant="danger" {size} pressed>Écartée</Button>
         <Button {size} disabled>Désactivé</Button>
+        <Button variant="secondary" {size} indicator="Tes critères ont changé depuis la dernière recherche.">Relancer</Button>
         {#if size !== 'large'}
           <Button variant="ghost" {size} aria-label="Fermer">{#snippet icon()}<Icon name="close" />{/snippet}</Button>
         {/if}
@@ -107,6 +108,16 @@
       <Select variant="ghost" options={etapes} value="echange" />
       <Select size="large" placeholder="Sélectionner des catégories" options={etapes} value="" error="Sélectionnez une catégorie." />
       <Select label="Désactivé" options={etapes} value="prete" disabled />
+    </div>
+  </section>
+
+  <section>
+    <h2>Édition sur place</h2>
+    <div class="grid">
+      <InlineField label="Note" value="Survole ce texte, puis clique : il se corrige là où il se lit, et sa place suit ce que tu écris." />
+      <InlineField label="Texte vide" placeholder="Ajouter une note" />
+      <InlineField label="Lecture seule" value="Lecture seule : rien au survol." readonly />
+      <InlineList label="Sujet" items={['Comment ils décident', 'La place du design']} placeholder="Ajouter un sujet" max={6} />
     </div>
   </section>
 
