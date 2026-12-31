@@ -55,6 +55,15 @@ export const ICONS = {
   'chevron-right': 'chevron-right-rounded',
   'chevron-left': 'chevron-left-rounded',
   'arrow-right': 'arrow-forward-rounded',
+  // Mise en forme d'un texte.
+  'heading-1': 'format-h1-rounded',
+  'heading-2': 'format-h2-rounded',
+  bold: 'format-bold-rounded',
+  italic: 'format-italic-rounded',
+  'list-bulleted': 'format-list-bulleted-rounded',
+  'list-numbered': 'format-list-numbered-rounded',
+  quote: 'format-quote-outline-rounded',
+  spellcheck: 'spellcheck-rounded',
   // États.
   alert: 'warning-outline-rounded',
   valid: 'check-circle-outline-rounded',
