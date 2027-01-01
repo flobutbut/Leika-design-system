@@ -17,6 +17,11 @@ export const ICONS = {
   building: 'apartment-rounded',
   calendar: 'calendar-month-outline-rounded',
   chat: 'chat-outline-rounded',
+  // Pleines : l'onglet choisi d'une barre d'onglets.
+  'chat-fill': 'chat-rounded',
+  'briefcase-fill': 'work-rounded',
+  checkbox: 'check-box-outline-rounded',
+  'checkbox-fill': 'check-box-rounded',
   mail: 'mail-outline-rounded',
   panel: 'view-sidebar-outline-rounded',
   kanban: 'view-kanban-outline-rounded',

@@ -11,6 +11,7 @@
    * Variante : `filled` (par défaut) sur une surface (tuile, menu, fenêtre) ; `outline` sur le
    * canevas, qui a la même couleur que le rail plein : le contour redessine alors le contrôle.
    * `outline` n'existe pas encore dans le Figma.
+   * Le segment choisi porte un contour appuyé (plus de 3:1) : les fonds seuls se distinguent à peine.
    */
   type Props = {
     value?: string;
@@ -97,6 +98,7 @@
     background: var(--background-state-hover);
   }
   button.on {
+    border-color: var(--border-neutral-strong);
     background: var(--background-surface-default);
     color: var(--foreground-neutral-default);
     box-shadow: 0 1px 2px var(--shadow-neutral-subtle);
